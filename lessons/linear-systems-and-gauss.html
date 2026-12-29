@@ -1,0 +1,166 @@
+<style>
+  .mat-grid { display: inline-grid; gap: 4px 10px; padding: 10px 14px; border-left: 2px solid var(--ink-700); border-right: 2px solid var(--ink-700); border-radius: 6px; font-family: "JetBrains Mono", monospace; font-size: .95rem; background: var(--paper); }
+  .mat-cell { text-align: right; padding: 3px 6px; border-radius: 4px; min-width: 38px; }
+  .mat-cell.is-pivot { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .mat-cell.is-elim { background: var(--hot-bg); color: var(--hot); font-weight: 700; }
+  .mat-cell.is-aug { border-left: 1.5px dashed var(--ink-400); padding-left: 12px; }
+  .mat-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 8px 0; }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 1–3 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-01-1-linear-systems.pdf" target="_blank" rel="noopener noreferrer">W1-1 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-02-1-gaussian-elimination.pdf" target="_blank" rel="noopener noreferrer">W2-1 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-03-1-rref-gauss-jordan.pdf" target="_blank" rel="noopener noreferrer">W3-1 ↗</a></span>
+  </div>
+  <h1>Doğrusal Sistemler, Gauss ve Gauss-Jordan Yok Etme</h1>
+  <p class="lead">Tutarlılık, 2B/3B geometrik yorum, artırılmış matris, elemanter satır işlemleri, echelon/RREF, rank, serbest değişkenler ve genel çözüm yapısı.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="sistem-ve-geometri" data-min="4">
+  <h2>Doğrusal sistemler ve çözüm sayısının üç olasılığı</h2>
+  <p>$a_1 x_1 + a_2 x_2 + \dots + a_n x_n = b$ biçimindeki bir denkleme <strong>doğrusal denklem (linear equation)</strong> denir; değişkenlerin kareleri ($x^2$), çarpımları ($x_1 x_2$) veya $\sin x, \sqrt{x}$ gibi doğrusal olmayan terimler bulunmaz. Bu denklemlerin sonlu bir topluluğu $Ax = b$ matris-vektör formunda yazılır.</p>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Neden "tam 2 çözüm" olamaz?</span>
+    <p>2 bilinmeyenli bir doğrusal denklem düzlemde bir <strong>doğru</strong>, 3 bilinmeyenli bir denklem uzayda bir <strong>düzlem</strong> çizer. İki doğru (veya düzlemler) ya <em>tek bir noktada</em> kesişir, ya <em>çakışarak sonsuz noktada</em> buluşur, ya da <em>paralel kalıp hiç kesişmez</em>. Doğrusal sistemlerin asla tam 2 veya tam 5 çözümü olmaz!</p>
+  </div>
+  <div class="box box--rule"><span class="box__label">Kural · Tutarlılık ve Sistem Türleri</span>
+    <ul>
+      <li><strong>Tutarlı (Consistent):</strong> En az 1 çözümü vardır (tek çözüm veya sonsuz çözüm).</li>
+      <li><strong>Tutarsız (Inconsistent):</strong> Hiç çözümü yoktur.</li>
+      <li><strong>Eksik belirlenmiş (Underdetermined, $m &lt; n$):</strong> Denklem sayısı bilinmeyenden azdır; tutarlıysa mutlaka sonsuz çözümü vardır.</li>
+      <li><strong>Aşırı belirlenmiş (Overdetermined, $m &gt; n$):</strong> Denklem sayısı bilinmeyenden fazladır; genellikle tutarsızdır (fakat denklem fazlalıkları bağımlıysa tutarlı olabilir).</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="gauss-yok-etme" data-min="6">
+  <h2>Artırılmış matris ve Gauss yok etme (Gaussian Elimination)</h2>
+  <p>Bir $Ax = b$ sisteminin tüm bilgisi $[A \mid b]$ <strong>artırılmış matrisinde (augmented matrix)</strong> taşınır. Çözüm kümesini <em>hiç değiştirmeden</em> uygulayabileceğimiz üç <strong>elemanter satır işlemi (elementary row operations)</strong> vardır:</p>
+  <ol>
+    <li><strong>Satır değiştirme ($R_i \leftrightarrow R_j$):</strong> İki denklemin sırasını değiştirmek.</li>
+    <li><strong>Ölçekleme ($R_i \leftarrow c R_i,\ c \neq 0$):</strong> Bir denklemi sıfırdan farklı bir sabitle çarpmak.</li>
+    <li><strong>Satır ekleme ($R_i \leftarrow R_i + c R_j$):</strong> Bir denklemin katını diğerine ekleyip bilinmeyen yok etmek.</li>
+  </ol>
+  <p>Aşağıdaki etkileşimli izleyici, dersin Hafta 2 slaytlarındaki klasik $3 \times 3$ sistemi ($x+y+z=9$, $2x+3y-3z=1$, $-3x+2y-5z=0$) canlı JavaScript Gauss yok etme algoritmasıyla adım adım basamak formuna indirir:</p>
+  <div id="gauss-stepper"></div>
+  <div class="box box--trap"><span class="box__label">Tuzak · İşlem maliyeti ve tutarsızlık satırı</span>
+    <p>Echelon formda sol tarafı tamamen sıfır ama sağ tarafı sıfırdan farklı bir satır ($[0\ 0\ \dots\ 0 \mid c],\ c \neq 0$) çıkarsa hemen dur: sistem <strong>tutarsızdır</strong>! Ayrıca $n \times n$ bir sistemde Gauss yok etme yaklaşık $\tfrac{2}{3}n^3$ aritmetik işlem (yani $O(n^3)$) tutar.</p>
+  </div>
+</section>
+
+<section class="lsec" id="rref-rank-ve-genel-cozum" data-min="5">
+  <h2>Echelon Form, RREF, Rank ve Genel = Özel + Homojen</h2>
+  <p>Bir matriste her sıfır olmayan satırın en soldaki sıfır olmayan elemanına <strong>öncü eleman (leading entry / pivot)</strong> denir. Tüm pivotlar $1$ yapılıp pivot sütunlarının <em>hem altı hem üstü</em> sıfırlanırsa <strong>indirgenmiş satır basamak formu (RREF — Row-Reduced Echelon Form)</strong> elde edilir (Gauss-Jordan yok etme). Bir matrisin birden fazla echelon formu olabilir ama <strong>RREF'i tekildir (unique)</strong>.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Rank, Serbest Değişkenler ve $x = x_p + x_h$</span>
+    <ul>
+      <li>$\operatorname{rank}(A) = r$: Echelon formdaki sıfır olmayan satır (pivot) sayısıdır.</li>
+      <li>Pivot bulunan sütunların değişkenleri <strong>öncü (leading)</strong>, diğer $n - r$ değişken ise <strong>serbest (free)</strong> değişkendir.</li>
+      <li><strong>Homojen sistem ($Ax = 0$):</strong> Her zaman tutarlıdır ($x=0$ aşikâr çözümdür). $r &lt; n$ ise sonsuz çözüm vardır.</li>
+      <li><strong>Genel çözüm yapısı:</strong> $Ax = b$ sisteminin herhangi bir özel çözümü $x_p$ ise, tüm çözümler $x = x_p + x_h$ biçimindedir (burada $Ax_h = 0$).</li>
+    </ul>
+  </div>
+  <div class="quiz" id="mat222-l1-q1">
+    <p class="quiz__q">Bir $3 \times 5$ sistemin echelon formunda $2$ adet pivot satırı, 3. satır ise tamamen $[0\ 0\ 0\ 0\ 0 \mid 0]$ çıkıyor. Sistem hakkında hangisi doğrudur?</p>
+    <button class="quiz__opt">Tek çözümü vardır.<span class="why">Tek çözüm için tüm 5 değişkenin pivot sütunu olmalıydı ($r=n=5$); burada $r=2 &lt; 5$.</span></button>
+    <button class="quiz__opt" data-correct>Tutarlıdır ve $5 - 2 = 3$ serbest değişkenli sonsuz çözümü vardır.<span class="why">Sıfır satırı $0=0$ tutarlıdır; $n=5$ bilinmeyenin $r=2$'si öncü, $n-r=3$'ü serbest değişkendir.</span></button>
+    <button class="quiz__opt">Tutarsızdır çünkü altta sıfır satırı oluşmuştur.<span class="why">Tutarsızlık için $[0\ \dots\ 0 \mid c]$ ($c\neq 0$) gerekir; $[0\ \dots\ 0 \mid 0]$ denklemin fazlalık olduğunu gösterir.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l1-q2">
+    <p class="quiz__q">$Ax = b$ sisteminin iki farklı çözümü $x^{(1)}$ ve $x^{(2)}$ veriliyor. $v = x^{(1)} - x^{(2)}$ vektörü için $Av$ neye eşittir?</p>
+    <button class="quiz__opt" data-correct>$Av = 0$ (homojen sistemin bir çözümüdür).<span class="why">$A(x^{(1)} - x^{(2)}) = Ax^{(1)} - Ax^{(2)} = b - b = 0$. Genel çözüm = Özel + Homojen yapısının temel nedeni budur!</span></button>
+    <button class="quiz__opt">$Av = 2b$.<span class="why">İki çözümün toplamı $2b$ verir; farkları ise $b - b = 0$ verir.</span></button>
+    <button class="quiz__opt">$Av = b$.<span class="why">İki çözümün farkı sağ tarafı sıfırlar; yalnızca $x_p + x_h$ biçimi $b$'yi korur.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-ornekler" data-min="7">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Bahar Vize)</h2>
+  <p>Hocanın vize sorularında satır indirgeme hem hikâye tabanlı modellemede (lokanta/diyet problemleri) hem de parametreli çözüm kümesi analizinde doğrudan sorulur:</p>
+  <div data-exam-ref="2025-midterm-q1"></div>
+  <div data-exam-ref="2025-midterm-q2"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const fmt = (v) => {
+    if (Math.abs(v) < 1e-9) return "0";
+    const r = Math.round(v);
+    if (Math.abs(v - r) < 1e-9) return String(r);
+    return Number(v.toFixed(2)).toString();
+  };
+  const clone = (M) => M.map((row) => row.slice());
+
+  // Live Gaussian Elimination algorithm on Week 2-1 example:
+  // x + y + z = 9, 2x + 3y - 3z = 1, -3x + 2y - 5z = 0
+  const A0 = [
+    [1, 1, 1, 9],
+    [2, 3, -3, 1],
+    [-3, 2, -5, 0]
+  ];
+  const frames = [];
+  const M = clone(A0);
+  frames.push({
+    M: clone(M), pivot: null, elim: [],
+    caption: "<strong>Başlangıç $[A \\mid b]$:</strong> $x+y+z=9,\\ 2x+3y-3z=1,\\ -3x+2y-5z=0$."
+  });
+
+  const n = 3;
+  for (let col = 0; col < n; col++) {
+    const pv = M[col][col];
+    for (let row = col + 1; row < n; row++) {
+      const factor = M[row][col] / pv;
+      if (Math.abs(factor) < 1e-9) continue;
+      for (let j = col; j <= n; j++) M[row][j] -= factor * M[col][j];
+      const sign = factor > 0 ? `- ${fmt(factor)}` : `+ ${fmt(-factor)}`;
+      frames.push({
+        M: clone(M),
+        pivot: [col, col],
+        elim: [[row, col]],
+        caption: `<strong>Elemanter işlem:</strong> $R_${row + 1} \\leftarrow R_${row + 1} ${sign} R_${col + 1}$. Pivot $(${col + 1},${col + 1})$ kullanılarak $(${row + 1},${col + 1})$ sıfırlandı.`
+      });
+    }
+  }
+
+  // Back-substitution
+  const x = [0, 0, 0];
+  for (let i = n - 1; i >= 0; i--) {
+    let s = M[i][n];
+    for (let j = i + 1; j < n; j++) s -= M[i][j] * x[j];
+    x[i] = s / M[i][i];
+  }
+  frames.push({
+    M: clone(M),
+    pivot: [2, 2],
+    elim: [],
+    sol: x,
+    caption: `<strong>Echelon form + Geri yerine koyma:</strong> $z = ${fmt(x[2])}$, $y = ${fmt(x[1])}$, $x = ${fmt(x[0])}$. Sistem tutarlı ve <em>tek çözümlü</em>!`
+  });
+
+  const el = document.getElementById("gauss-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Canlı Gauss Yok Etme (Hafta 2-1 Örneği)",
+      frames,
+      render(f, idx, stage) {
+        const cells = [];
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cls = ["mat-cell"];
+            if (c === 3) cls.push("is-aug");
+            if (f.pivot && f.pivot[0] === r && f.pivot[1] === c) cls.push("is-pivot");
+            if (f.elim.some(([er, ec]) => er === r && ec === c)) cls.push("is-elim");
+            cells.push(`<span class="${cls.join(" ")}">${fmt(f.M[r][c])}</span>`);
+          }
+        }
+        const solHtml = f.sol
+          ? `<div class="box box--rule" style="margin:0;padding:8px 14px"><span class="box__label">Çözüm</span>$$(x, y, z) = (${fmt(f.sol[0])},\\ ${fmt(f.sol[1])},\\ ${fmt(f.sol[2])})$$</div>`
+          : "";
+        stage.innerHTML = `<div class="mat-stage"><div class="mat-grid" style="grid-template-columns:repeat(4,auto)">${cells.join("")}</div>${solHtml}</div>`;
+      }
+    });
+  }
+})();
+</script>

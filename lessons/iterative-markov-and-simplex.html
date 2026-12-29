@@ -1,0 +1,130 @@
+<style>
+  .mk-bars { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+  .mk-row { display: grid; grid-template-columns: 74px 1fr 90px; align-items: center; gap: 10px; font-family: "JetBrains Mono", monospace; font-size: .9rem; }
+  .mk-track { height: 22px; background: var(--stone-100); border-radius: 6px; overflow: hidden; }
+  .mk-fill { height: 100%; background: var(--info); border-radius: 6px; transition: width .25s ease; }
+  .mk-row.is-hi .mk-fill { background: var(--ok); }
+  .mk-row.is-hi { font-weight: 700; color: var(--ok); }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 11–12 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-11-2-iterative-methods.pdf" target="_blank" rel="noopener noreferrer">W11-2 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-12-1-markov-processes.pdf" target="_blank" rel="noopener noreferrer">W12-1 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-12-2-linear-programming-simplex.pdf" target="_blank" rel="noopener noreferrer">W12-2 ↗</a></span>
+  </div>
+  <h1>İteratif Çözücüler, Markov Süreçleri ve Simplex Yöntemi</h1>
+  <p class="lead">Jacobi &amp; Gauss-Seidel yakınsaması, stokastik matris ve kararlı durum ($P\pi=\pi$), Google PageRank, doğrusal programlama ve Simplex tablosu.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="jacobi-ve-gauss-seidel" data-min="5">
+  <h2>Büyük sistemlerde iteratif çözücüler: Jacobi ve Gauss-Seidel</h2>
+  <p>Milyonlarca değişkenli seyrek sistemlerde Gauss yok etmenin $O(n^3)$ maliyeti ve bellek tüketimi çok ağır kalır. Bunun yerine bir $x^{(0)}$ başlangıç tahmininden başlayarak her $i$. denklemden $x_i$'yi çekip yineleme yaparız:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Jacobi vs. Gauss-Seidel ve Yakınsama Şartı</span>
+    <ul>
+      <li><strong>Jacobi iterasyonu:</strong> $x_i^{(k+1)}$ hesaplanırken sağ tarafta tüm değişkenlerin <em>eski ($k$.)</em> değerleri kullanılır.</li>
+      <li><strong>Gauss-Seidel iterasyonu:</strong> Aynı turda yeni hesaplanan $x_1^{(k+1)}, \dots, x_{i-1}^{(k+1)}$ değerleri <em>beklemeden hemen</em> yerine konur (genellikle 2 kat hızlı yakınsar).</li>
+      <li><strong>Kesin köşegen baskınlık (Strictly Diagonally Dominant):</strong> Her satırda $|a_{ii}| &gt; \sum_{j\neq i} |a_{ij}|$ sağlanıyorsa hem Jacobi hem Gauss-Seidel <em>her başlangıç tahmininden</em> kesinlikle yakınsar! (Gerekirse satırların sırasını değiştirerek köşegen baskın hâle getir.)</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lsec" id="markov-ve-pagerank" data-min="6">
+  <h2>Markov süreçleri, kararlı durum ($P\pi = \pi$) ve PageRank</h2>
+  <p>Bir sonraki durumun olasılık dağılımı yalnızca şimdiki duruma bağlıysa ($x_{k+1} = P x_k$) bu sürece <strong>Markov zinciri (Markov chain)</strong> denir. Geçiş matrisi $P$ bir <strong>stokastik matristir</strong>: tüm elemanları $\ge 0$ ve <strong>her sütunun toplamı $1$</strong>'dir ($P_{ij} = j \to i$ geçiş olasılığı).</p>
+  <div class="box box--rule"><span class="box__label">Kural · Kararlı Durum (Steady-State) ve PageRank</span>
+    <p>Her stokastik matrisin $\lambda = 1$ özdeğeri vardır. Uzun vadeli ($k \to \infty$) denge dağılımı $\pi$, aşağıdaki iki koşulu sağlayan tek olasılık vektörüdür:</p>
+    $$(P - I)\pi = 0 \qquad \text{ve} \qquad \pi_1 + \pi_2 + \dots + \pi_n = 1.$$
+    <p><strong>Google PageRank (Hafta 12-1 &amp; 2023 Final Q3):</strong> Web sayfaları yönlü graf düğümleri, linkler geçiş oklarıdır; rastgele gezinen kullanıcının uzun vadede her sayfada bulunma oranı $\pi_i$, sayfanın önem puanını verir!</p>
+  </div>
+  <p>Aşağıdaki canlı izleyici, <strong>2025 Bahar Final Soru 2</strong>'deki 5 odalı labirentin gerçek stokastik matrisiyle $x_{k+1} = P x_k$ çarpımını çalıştırır ve farenin Oda 5'teki olasılığının tam $8/23 \approx 34.78\%$'e yakınsadığını gösterir:</p>
+  <div id="markov-stepper"></div>
+</section>
+
+<section class="lsec" id="lp-ve-simplex" data-min="6">
+  <h2>Doğrusal Programlama (LP) ve Simplex Yöntemi</h2>
+  <p>Doğrusal bir amaç fonksiyonunu ($z = c^T x$) doğrusal eşitsizlik kısıtları ($Ax \le b,\ x \ge 0$) altında maksimize etme problemine <strong>doğrusal programlama (linear programming)</strong> denir. Temel teorem: <strong>Optimum nokta daima uygun bölgenin (feasible region) bir köşesindedir!</strong></p>
+  <div class="box box--rule"><span class="box__label">Kural · Simplex Tablosu Adımları (Hafta 12-2)</span>
+    <ol>
+      <li>Her $\le$ kısıtına negatif olmayan bir <strong>gevşeklik değişkeni (slack variable)</strong> $s_i \ge 0$ ekleyip eşitliğe çevir; amaç fonksiyonunu $z - c_1 x_1 - c_2 x_2 = 0$ olarak en alt satıra yaz.</li>
+      <li><strong>Giren değişken (pivot sütunu):</strong> Amaç satırında <em>en negatif</em> katsayılı sütunu seç. (Negatif kalmadıysa <strong>DUR — optimuma ulaştın!</strong>)</li>
+      <li><strong>Çıkan değişken (pivot satırı):</strong> Pozitif pivot sütun elemanları için $\text{sağ taraf} / \text{pivot sütunu}$ oranlarından <em>en küçük</em> olan satırı seç (minimum ratio test).</li>
+      <li>Gauss-Jordan ile pivot elemanını $1$, sütundaki diğer tüm elemanları $0$ yap ve 2. adıma dön.</li>
+    </ol>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Amaç satırında negatif varken durma!</span>
+    <p>2025 Final Soru 6'da ilk adımdan sonra $(14, 20)$ köşesi $880$ TL verir ama amaç satırında hâlâ negatif bir katsayı kalır! Bir pivot daha yapıldığında $(30, 12)$ köşesi ve gerçek maksimum olan <strong>$960$ TL</strong> bulunur.</p>
+  </div>
+  <div class="quiz" id="mat222-l9-q1">
+    <p class="quiz__q">Bir $3 \times 3$ stokastik (Markov geçiş) matrisinde 2. sütunun elemanları $(0.2,\ 0.5,\ p)^T$ ise $p$ kaç olmalıdır?</p>
+    <button class="quiz__opt" data-correct>$0.3$<span class="why">Stokastik matriste her sütunun toplamı $1$ olmalıdır: $0.2 + 0.5 + p = 1 \implies p = 0.3$.</span></button>
+    <button class="quiz__opt">$0.5$<span class="why">Sütun toplamı $1.2$ olur ve olasılık dağılımı bozulur.</span></button>
+    <button class="quiz__opt">$0.7$<span class="why">$0.2+0.5=0.7$ diğer ikisinin toplamıdır; eksik kısım $1 - 0.7 = 0.3$'tür.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l9-q2">
+    <p class="quiz__q">Simplex tablosunda maksimizasyon yaparken optimum çözüme ulaşıldığını nasıl anlarız?</p>
+    <button class="quiz__opt">Tüm gevşeklik değişkenleri sıfır olduğunda.<span class="why">Bazı kaynaklar artabilir (gevşeklik $&gt;0$), bu yine de optimum olabilir.</span></button>
+    <button class="quiz__opt" data-correct>Amaç satırında (objective row) artık negatif katsayı kalmadığında.<span class="why">$z + \sum (\ge 0)\text{değişken} = z_{\max}$ olduğunda hiçbir değişkeni artırmak $z$'yi büyütemez; optimuma ulaşılmıştır.</span></button>
+    <button class="quiz__opt">İlk temel uygun çözüm (BFS) bulunduğunda.<span class="why">İlk BFS başlangıç köşesidir ($x=0,\ z=0$); Simplex köşeden köşeye kârı artırarak ilerler.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-uygulamalar" data-min="6">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Final)</h2>
+  <div data-exam-ref="2025-final-q2"></div>
+  <div data-exam-ref="2025-final-q6"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  // Exact 2025 Final Q2 Markov matrix (5-room mouse maze)
+  const P = [
+    [0,   0,   0,   1/3, 0  ],
+    [0.5, 0,   0,   0,   0.5],
+    [0,   0,   0,   1/3, 0  ],
+    [0.5, 0,   0.5, 0,   0.5],
+    [0,   1,   0.5, 1/3, 0  ]
+  ];
+  const mulPv = (v) => P.map((row) => row.reduce((s, a, j) => s + a * v[j], 0));
+
+  let x = [1, 0, 0, 0, 0]; // Start in Room 1
+  const snaps = new Set([0, 1, 2, 4, 8, 20, 50]);
+  const frames = [];
+  for (let k = 0; k <= 50; k++) {
+    if (snaps.has(k)) {
+      frames.push({
+        k, x: x.slice(),
+        caption: k === 0
+          ? "<strong>Başlangıç ($t=0$):</strong> Fare 1. odada başlıyor ($x_0 = [1, 0, 0, 0, 0]^T$)."
+          : k === 50
+          ? `<strong>Kararlı Durum ($t=50$):</strong> $x_{50} \\approx [${x.map(v => v.toFixed(4)).join(",\\ ")}]^T$ — tam özvektör $\\pi = (\\frac{2}{23}, \\frac{5}{23}, \\frac{2}{23}, \\frac{6}{23}, \\frac{8}{23})^T$ ile örtüştü! Oda 5: $8/23 \\approx 34.78\\%$.`
+          : `<strong>Adım $t=${k}$ ($x_{${k}} = P^{${k}} x_0$):</strong> Oda 5 olasılığı ${(x[4]*100).toFixed(2)}\\% (hedef kararlı durum: $34.78\\%$).`
+      });
+    }
+    x = mulPv(x);
+  }
+
+  const el = document.getElementById("markov-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Canlı Markov Zinciri Yakınsaması (2025 Final Q2 Fare Labirenti)",
+      frames,
+      render(f, idx, stage) {
+        const rows = f.x.map((p, i) => {
+          const pct = (p * 100).toFixed(1);
+          const hi = i === 4 ? " is-hi" : "";
+          return `<div class="mk-row${hi}">
+            <span>Oda ${i + 1}</span>
+            <div class="mk-track"><div class="mk-fill" style="width:${Math.min(100, p * 100).toFixed(1)}%"></div></div>
+            <span>${pct}%</span>
+          </div>`;
+        }).join("");
+        stage.innerHTML = `<div class="mk-bars">${rows}</div>`;
+      }
+    });
+  }
+})();
+</script>

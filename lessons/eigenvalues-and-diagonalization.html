@@ -1,0 +1,115 @@
+<style>
+  .eig-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding: 6px 0; }
+  .eig-card { padding: 10px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--stone-300); font-family: "JetBrains Mono", monospace; font-size: .92rem; }
+  .eig-card.hi { border-color: var(--ok); background: var(--ok-bg); color: var(--ok); }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 8 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-08-1-eigenvalues-eigenvectors.pdf" target="_blank" rel="noopener noreferrer">W8-1 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-08-2-diagonalization-powers.pdf" target="_blank" rel="noopener noreferrer">W8-2 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-08-3-recurrence-relations.pdf" target="_blank" rel="noopener noreferrer">W8-3 ↗</a></span>
+  </div>
+  <h1>Özdeğerler, Özvektörler ve Köşegenleştirme</h1>
+  <p class="lead">$Av = \lambda v$, karakteristik polinom $\det(A-\lambda I)=0$, özuzaylar, köşegenleştirme $A=PDP^{-1}$, büyük matris kuvvetleri ve yineleme bağıntıları.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="ozdeger-ozvektor" data-min="5">
+  <h2>$Av = \lambda v$: Yönü değişmeyen özel vektörler</h2>
+  <p>Bir $n \times n$ kare matris $A$, uzaydaki çoğu vektörü hem döndürür hem uzatır. Fakat sıfırdan farklı bazı özel vektörlerde matrisle çarpma yalnızca bir skalerle ölçeklemeye dönüşür:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Özdeğer, Özvektör ve Karakteristik Polinom</span>
+    $$Av = \lambda v \quad (v \neq 0) \iff (A - \lambda I)v = 0.$$
+    <ol>
+      <li><strong>Özdeğerleri (eigenvalues) bul:</strong> $\det(A - \lambda I) = 0$ (<em>karakteristik polinom</em>) denkleminin köklerini çöz. ($n\times n$ matrisin en fazla $n$ özdeğeri vardır.)</li>
+      <li><strong>Özvektörleri (eigenvectors) bul:</strong> Her $\lambda$ için $(A - \lambda I)v = 0$ homojen sisteminin sıfır olmayan çözümlerini bul. Bu çözümlerin sıfır vektörüyle birleşimi $E_\lambda = N(A - \lambda I)$ <strong>özuzayıdır (eigenspace)</strong>.</li>
+    </ol>
+  </div>
+  <div class="box box--example"><span class="box__label">Örnek · Hafta 8-1 Slayt Matrisi</span>
+    <p>$A = \begin{pmatrix}1&1\\4&1\end{pmatrix}$ için $\det(A-\lambda I) = (1-\lambda)^2 - 4 = 0 \implies \lambda_1 = 3,\ \lambda_2 = -1$. $\lambda_1=3$ için $v_1 = (1,2)^T$ ($Av_1 = (3,6)^T = 3v_1$), $\lambda_2=-1$ için $v_2 = (1,-2)^T$ ($Av_2 = (-1,2)^T = -1\cdot v_2$).</p>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Sıfır vektörü özvektör değildir, ama $\lambda = 0$ özdeğer olabilir!</span>
+    <p>Tanım gereği özvektör $v \neq 0$ olmak zorundadır. Buna karşın $\lambda = 0$ geçerli bir özdeğerdir ve <strong>$A$'nın tekil (singular, $\det A = 0$) olması</strong> ile birebir eşdeğerdir!</p>
+  </div>
+</section>
+
+<section class="lsec" id="kosegenlestirme-ve-kuvvetler" data-min="6">
+  <h2>Köşegenleştirme ($A = PDP^{-1}$) ve büyük matris kuvvetleri</h2>
+  <p>$A$ matrisinin $n$ tane <strong>lineer bağımsız</strong> özvektörü $v_1, \dots, v_n$ varsa, bunları sütunlara koyarak oluşturduğumuz $P = [v_1\ \dots\ v_n]$ terslenebilir olur ve $A$ köşegenleştirilir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Köşegenleştirme ve $A^k$ Formülü</span>
+    $$A = P D P^{-1}, \qquad D = \operatorname{diag}(\lambda_1, \lambda_2, \dots, \lambda_n), \qquad A^k = P D^k P^{-1}.$$
+    <p><strong>Yeterli şart:</strong> Tüm özdeğerler birbirinden farklıysa ($n$ farklı kök) $A$ kesinlikle köşegenleştirilebilir. Tekrarlı özdeğer varsa, her $\lambda$'nın özuzay boyutu (geometrik katlılık) cebirsel katlılığına eşit olmalıdır.</p>
+  </div>
+  <p>Aşağıdaki canlı izleyici, Hafta 8-1 matrisi $A = \begin{pmatrix}1&1\\4&1\end{pmatrix}$ için $A^k = PD^kP^{-1}$ hesabını gerçek zamanlı olarak $k=1,2,3,5,10$ kuvvetlerinde çalıştırır:</p>
+  <div id="eig-stepper"></div>
+</section>
+
+<section class="lsec" id="yineleme-ve-dinamik" data-min="5">
+  <h2>Yineleme bağıntıları ve dinamik sistemler (Hafta 8-3 &amp; Assignment 1)</h2>
+  <p>Ödev 1'deki $x_{n+2} = c_1 x_{n+1} + c_2 x_n$ yineleme bağıntıları (ve avcı-av popülasyon modelleri $u_{k+1} = A u_k$), durum vektörü $u_n = (x_{n+1}, x_n)^T$ tanımlanarak matris kuvvetine dönüşür:</p>
+  $$u_n = A^n u_0 = P D^n P^{-1} u_0 = \alpha_1 \lambda_1^n v_1 + \alpha_2 \lambda_2^n v_2.$$
+  <p>Uzun vadeli ($n \to \infty$) davranışa <strong>mutlak değeri en büyük özdeğer (dominant eigenvalue)</strong> hükmeder: $|\lambda| &lt; 1$ olan terimler sıfıra söner, $|\lambda| &gt; 1$ olan terimler büyür!</p>
+  <div class="quiz" id="mat222-l6-q1">
+    <p class="quiz__q">$A = \begin{pmatrix}3 & 1 \\ 0 & 3\end{pmatrix}$ matrisinin özdeğerleri nelerdir ve $A$ köşegenleştirilebilir mi?</p>
+    <button class="quiz__opt">$\lambda = 3$ (katlılık 2) ve köşegenleştirilebilir.<span class="why">$(A-3I) = \begin{pmatrix}0&1\\0&0\end{pmatrix}$ yalnızca 1 boyutlu özuzay ($\operatorname{Span}\{(1,0)^T\}$) verir; 2 bağımsız özvektör çıkmadığı için köşegenleştirilemez!</span></button>
+    <button class="quiz__opt" data-correct>$\lambda = 3$ (katlılık 2), fakat özuzay 1 boyutlu olduğu için köşegenleştirilemez.<span class="why">Üst üçgen matrisin özdeğerleri köşegendeki sayılardır ($\lambda=3$). Ancak $N(A-3I)$ tek bir serbest değişkene sahiptir; $P$ kurulamaz.</span></button>
+    <button class="quiz__opt">$\lambda_1 = 3,\ \lambda_2 = 1$ ve köşegenleştirilebilir.<span class="why">Üst üçgen matrisin özdeğerleri yalnızca ana köşegendeki $(3, 3)$ değerleridir.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l6-q2">
+    <p class="quiz__q">Bir $A$ matrisinin özdeğerleri $\lambda_1 = 2$ ve $\lambda_2 = -1$ ise, $A^4$ matrisinin özdeğerleri nelerdir?</p>
+    <button class="quiz__opt">$8$ ve $-4$<span class="why">Özdeğerler 4 ile çarpılmaz, 4. kuvveti alınır: $A^k v = \lambda^k v$.</span></button>
+    <button class="quiz__opt" data-correct>$16$ ve $1$<span class="why">$Av = \lambda v \implies A^4 v = \lambda^4 v$. Dolayısıyla $2^4 = 16$ ve $(-1)^4 = 1$.</span></button>
+    <button class="quiz__opt">$16$ ve $-1$<span class="why">$(-1)^4 = +1$ olur (çift kuvvet!).</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-ozdeger" data-min="6">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Final &amp; 2023 Final)</h2>
+  <p>Köşegenleştirmeyle yüksek matris kuvveti hesabı (2025 Final Soru 1) ve özdeğerin geometrik yorumu (2023 Final Soru 5) finalin en klasik soru tipleridir:</p>
+  <div data-exam-ref="2025-final-q1"></div>
+  <div data-exam-ref="2023-final-q5"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  // Week 8-1 matrix A = [[1,1],[4,1]], lambda1=3 v1=[1,2], lambda2=-1 v2=[1,-2]
+  // P = [[1,1],[2,-2]], P^-1 = (1/4)*[[2,1],[2,-1]]
+  const P = [[1, 1], [2, -2]];
+  const Pinv = [[0.5, 0.25], [0.5, -0.25]];
+  const mul2 = (X, Y) => [
+    [X[0][0]*Y[0][0] + X[0][1]*Y[1][0], X[0][0]*Y[0][1] + X[0][1]*Y[1][1]],
+    [X[1][0]*Y[0][0] + X[1][1]*Y[1][0], X[1][0]*Y[0][1] + X[1][1]*Y[1][1]]
+  ];
+  const ks = [1, 2, 3, 5, 10];
+  const frames = ks.map((k) => {
+    const l1 = Math.pow(3, k);
+    const l2 = Math.pow(-1, k);
+    const Dk = [[l1, 0], [0, l2]];
+    const Ak = mul2(mul2(P, Dk), Pinv);
+    return {
+      k, l1, l2, Ak,
+      caption: k === 1
+        ? "<strong>$k=1$:</strong> $P D P^{-1}$ doğrudan orijinal $A = \\begin{pmatrix}1&1\\\\4&1\\end{pmatrix}$ matrisini geri verir."
+        : `<strong>$k=${k}$:</strong> $A^{${k}} = P \\operatorname{diag}(3^{${k}}, (-1)^{${k}}) P^{-1}$. $3^{${k}}=${l1}$ baskın özdeğeri tüm matrisi büyütüyor!`
+    };
+  });
+
+  const el = document.getElementById("eig-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Köşegenleştirme ile Matris Kuvveti: A^k = P D^k P^-1",
+      frames,
+      render(f, idx, stage) {
+        const a = f.Ak.map((r) => r.map((v) => Math.round(v)));
+        stage.innerHTML = `<div class="eig-stage">
+          <div class="eig-card">$$P = \\begin{pmatrix}1 & 1\\\\ 2 & -2\\end{pmatrix}$$</div>
+          <div class="eig-card">$$D^{${f.k}} = \\begin{pmatrix}${f.l1} & 0\\\\ 0 & ${f.l2}\\end{pmatrix}$$</div>
+          <div class="eig-card hi">$$A^{${f.k}} = \\begin{pmatrix}${a[0][0]} & ${a[0][1]}\\\\ ${a[1][0]} & ${a[1][1]}\\end{pmatrix}$$</div>
+        </div>`;
+      }
+    });
+  }
+})();
+</script>

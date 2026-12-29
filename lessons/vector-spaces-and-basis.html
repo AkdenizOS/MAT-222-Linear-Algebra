@@ -1,0 +1,68 @@
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 5–6 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-05-2-vector-spaces-subspaces.pdf" target="_blank" rel="noopener noreferrer">W5-2 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-06-1-independence-dimension.pdf" target="_blank" rel="noopener noreferrer">W6-1 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-06-2-basis-nullspace-rank.pdf" target="_blank" rel="noopener noreferrer">W6-2 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-06-3-basis-extension-applications.pdf" target="_blank" rel="noopener noreferrer">W6-3 ↗</a></span>
+  </div>
+  <h1>Vektör Uzayları, Alt Uzaylar, Baz, Boyut ve Rank-Nullity</h1>
+  <p class="lead">Alt uzay testi, Span, lineer bağımsızlık, sütun/satır/sıfır uzayları, $P_2$ polinom uzayı, baza tamamlama ve $\operatorname{rank}(A)+\operatorname{nullity}(A)=n$.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="alt-uzay-ve-span" data-min="5">
+  <h2>Vektör uzayı, alt uzay (Subspace) ve Span</h2>
+  <p>Bir <strong>vektör uzayı (vector space)</strong>, elemanlarının doğrusal birleşimleri yine aynı küme içinde kalan soyut yapıdır ($\mathbb{R}^n$, $P_n$ polinomları, fonksiyon uzayları vb.). $V$'nin boş olmayan bir alt kümesi $H$'nin <strong>alt uzay (subspace)</strong> olması için yalnızca 3 şartı kontrol etmek yeterlidir:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Alt Uzay Testi</span>
+    <ol>
+      <li><strong>Sıfır vektörü:</strong> $0 \in H$ (orijinden geçmeyen doğru veya düzlem <em>asla</em> alt uzay değildir!).</li>
+      <li><strong>Toplamaya kapalı:</strong> $u, v \in H \implies u + v \in H$.</li>
+      <li><strong>Skaler çarpıma kapalı:</strong> $u \in H,\ c \in \mathbb{R} \implies cu \in H$.</li>
+    </ol>
+  </div>
+  <p>Verilen $\{v_1, \dots, v_p\}$ vektörlerinin tüm doğrusal birleşimleri kümesine <strong>germe (Span)</strong> denir: $\operatorname{Span}\{v_1, \dots, v_p\} = \{c_1 v_1 + \dots + c_p v_p : c_i \in \mathbb{R}\}$. Her Span otomatik olarak bir alt uzaydır. Özellikle bir $m \times n$ matrisin sütunlarının gerdiği uzay <strong>sütun uzayı $C(A) \subseteq \mathbb{R}^m$</strong>, satırlarının gerdiği uzay <strong>satır uzayı $R(A) \subseteq \mathbb{R}^n$</strong>, ve $Ax=0$ çözümleri <strong>sıfır uzayı (null space) $N(A) \subseteq \mathbb{R}^n$</strong> olur.</p>
+</section>
+
+<section class="lsec" id="bagimsizlik-baz-boyut" data-min="6">
+  <h2>Lineer bağımsızlık, Baz (Basis) ve Boyut (Dimension)</h2>
+  <p>$\{v_1, \dots, v_p\}$ kümesinin <strong>lineer bağımsız (linearly independent)</strong> olması, $c_1 v_1 + \dots + c_p v_p = 0$ denkleminin <em>yalnızca aşikâr çözüme</em> ($c_1 = \dots = c_p = 0$) sahip olması demektir. Eğer bir vektör diğerlerinin doğrusal birleşimi ise küme bağımlıdır ve o vektörü atmak Span'ı küçültmez!</p>
+  <div class="box box--intuition"><span class="box__label">Sezgi · Baz = Gereksiz fazlalığı olmayan en verimli üreteç</span>
+    <p>Bir $V$ uzayı için <strong>baz</strong>, hem $V$'yi <em>geren</em> (span) hem de <em>lineer bağımsız</em> olan kümedir. Bir bazdaki eleman sayısı sabittir ve buna uzayın <strong>boyutu ($\dim V$)</strong> denir:</p>
+    <ul>
+      <li>$\dim(\mathbb{R}^n) = n$, $\dim(P_n) = n + 1$ (çünkü $P_2 = \operatorname{Span}\{1, x, x^2\}$ için boyut 3'tür!).</li>
+      <li>Baz olmanın en çarpıcı sonucu: Her $v \in V$ vektörü baz vektörlerinin <strong>tek bir (unique)</strong> doğrusal birleşimiyle yazılır!</li>
+    </ul>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · $C(A)$ bazı için hangi sütunları seçmeliyiz?</span>
+    <p>Satır işlemleri sütun uzayını <strong>değiştirir</strong>! Bu yüzden $A$'yı echelon forma indirgediğimizde pivot sütunların <em>indekslerini</em> buluruz, fakat $C(A)$ bazı olarak echelon formun sütunlarını değil <strong>orijinal $A$ matrisinin</strong> karşılık gelen sütunlarını alırız!</p>
+  </div>
+</section>
+
+<section class="lsec" id="rank-nullity-ve-tamamlama" data-min="5">
+  <h2>Rank-Nullity Teoremi ve baza tamamlama</h2>
+  <div class="box box--rule"><span class="box__label">Kural · Temel Boyut İlişkisi</span>
+    $$\operatorname{rank}(A) + \operatorname{nullity}(A) = n \qquad \bigl(\dim C(A) + \dim N(A) = \text{sütun sayısı}\bigr)$$
+    <p>Burada $\operatorname{rank}(A) = \dim C(A) = \dim R(A) =$ pivot sayısı, $\operatorname{nullity}(A) = \dim N(A) =$ serbest değişken sayısıdır.</p>
+  </div>
+  <p><strong>Baza tamamlama (Extending to a basis — Hafta 6-3):</strong> $\dim(V) = n$ uzayında $p &lt; n$ elemanlı lineer bağımsız bir $B_1$ kümesi verildiyse, mevcut vektörlerin Span'ında olmayan (örneğin satırların sıfır uzayından seçilen veya standart bazdan eklenip bağımsızlığı korunan) $n - p$ vektör ekleyerek $V$'nin bir bazını elde ederiz.</p>
+  <div class="quiz" id="mat222-l4-q1">
+    <p class="quiz__q">$P_2$ (derecesi en fazla 2 olan polinomlar uzayı) içinde 4 tane polinom verilirse, bu küme lineer bağımsız olabilir mi?</p>
+    <button class="quiz__opt">Evet, katsayıları farklı seçilirse bağımsız olur.<span class="why">$\dim(P_2) = 3$ olduğu için 3'ten fazla herhangi bir vektör kümesi mutlaka lineer bağımlıdır.</span></button>
+    <button class="quiz__opt" data-correct>Hayır; $\dim(P_2) = 3$ olduğundan 4 polinom kesinlikle lineer bağımlıdır.<span class="why">Boyutu $n$ olan bir uzayda $n$'den fazla vektör hiçbir zaman lineer bağımsız olamaz.</span></button>
+    <button class="quiz__opt">Yalnızca sabit terimleri sıfırsa bağımsız olur.<span class="why">Sabit terimleri sıfır olan polinomlar 2 boyutlu bir alt uzayda yaşar; orada 3 vektör bile bağımlıdır!</span></button>
+  </div>
+  <div class="quiz" id="mat222-l4-q2">
+    <p class="quiz__q">$4 \times 7$ boyutlu bir $A$ matrisinin $N(A)$ sıfır uzayının bazı 4 vektörden oluşuyorsa $\operatorname{rank}(A)$ kaçtır?</p>
+    <button class="quiz__opt">$0$<span class="why">Rank + Nullity = sütun sayısı (7) eşitliğinden $r + 4 = 7$ çıkar.</span></button>
+    <button class="quiz__opt" data-correct>$3$<span class="why">Rank-Nullity teoremine göre $\operatorname{rank}(A) = n - \operatorname{nullity}(A) = 7 - 4 = 3$.</span></button>
+    <button class="quiz__opt">$4$<span class="why">Satır sayısı $m=4$ değil, sütun sayısı $n=7$ kullanılır: $7 - 4 = 3$.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-uzaylar" data-min="7">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Bahar Vize)</h2>
+  <p>2025 Bahar Vizesi'nin 3. ve 4. soruları doğrudan polinomlarda baz, $C(A)$ ile $Ax=b$ ilişkisi ve baz tanımının benzersizlik (uniqueness) ispatını ölçmüştür:</p>
+  <div data-exam-ref="2025-midterm-q3"></div>
+  <div data-exam-ref="2025-midterm-q4"></div>
+</section>
+
+</article>

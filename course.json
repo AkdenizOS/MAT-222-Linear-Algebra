@@ -1,0 +1,338 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/course.schema.json",
+ "version": 2,
+ "code": "MAT 222",
+ "slug": "mat-222",
+ "repo": "MAT-222-Linear-Algebra",
+ "title": "Linear Algebra",
+ "program": "cse",
+ "year": 2,
+ "lead": "Doğrusal sistemler, Gauss/LU, determinant, vektör uzayları, lineer dönüşümler, özdeğerler, iç çarpım, en küçük kareler, gradyan azalma, Markov ve Simplex.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=linear-systems-and-gauss"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "id": "vize-sistemler-ve-matrisler",
+   "title": "Doğrusal sistemler, LU ve determinant",
+   "note": "Hafta 1–5 · Gauss-Jordan, ters matris, LU ayrıştırması, kofaktör, Cramer ve pivotlama",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "linear-systems-and-gauss",
+     "file": "lessons/linear-systems-and-gauss.html",
+     "title": "Doğrusal sistemler ve Gauss yok etme",
+     "lecture": "Hafta 1–3",
+     "min": 22,
+     "desc": "Tutarlılık, geometrik yorum, artırılmış matris, echelon/RREF, rank, serbest değişkenler ve genel çözüm."
+    },
+    {
+     "kind": "lesson",
+     "slug": "matrix-inverse-and-lu",
+     "file": "lessons/matrix-inverse-and-lu.html",
+     "title": "Matris tersleme ve LU ayrıştırması",
+     "lecture": "Hafta 3–4",
+     "min": 20,
+     "desc": "Gauss-Jordan ile ters matris, Hill Cipher, elemanter matrisler, A=LU ve PA=LU ayrıştırması."
+    },
+    {
+     "kind": "lesson",
+     "slug": "determinants-and-cramer",
+     "file": "lessons/determinants-and-cramer.html",
+     "title": "Determinantlar, Cramer ve pivotlama",
+     "lecture": "Hafta 4–5",
+     "min": 19,
+     "desc": "Satır işlemleriyle determinant, kofaktör maliyeti, Cramer Kuralı, kısmi ve ölçekli pivotlama."
+    }
+   ]
+  },
+  {
+   "id": "vize-uzaylar-ve-donusumler",
+   "title": "Vektör uzayları ve lineer dönüşümler",
+   "note": "Hafta 5–7 · Alt uzay, span, baz, boyut, Rank-Nullity ve standart dönüşüm matrisi",
+   "exam": "vize",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "vector-spaces-and-basis",
+     "file": "lessons/vector-spaces-and-basis.html",
+     "title": "Vektör uzayları, baz, boyut ve Rank-Nullity",
+     "lecture": "Hafta 5–6",
+     "min": 23,
+     "desc": "Alt uzay testi, span, lineer bağımsızlık, sütun/sıfır uzayı, P2 polinomları ve baza tamamlama."
+    },
+    {
+     "kind": "lesson",
+     "slug": "linear-transformations",
+     "file": "lessons/linear-transformations.html",
+     "title": "Lineer dönüşümler ve baz değişimi",
+     "lecture": "Hafta 7",
+     "min": 20,
+     "desc": "Standart matris T(x)=Ax, genel bazdan matris kurma, koordinat değişimi ve R2 geometrisi."
+    }
+   ]
+  },
+  {
+   "id": "final-ozdeger-ve-ortogonallik",
+   "title": "Özdeğerler, iç çarpım ve Gram-Schmidt",
+   "note": "Hafta 8–10 · Köşegenleştirme, matris kuvvetleri, dik izdüşüm ve ortogonal baz",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "eigenvalues-and-diagonalization",
+     "file": "lessons/eigenvalues-and-diagonalization.html",
+     "title": "Özdeğerler, özvektörler ve köşegenleştirme",
+     "lecture": "Hafta 8",
+     "min": 22,
+     "desc": "Karakteristik polinom, özuzaylar, A=PDP^-1 ile matris kuvvetleri ve yineleme bağıntıları."
+    },
+    {
+     "kind": "lesson",
+     "slug": "inner-product-and-orthogonality",
+     "file": "lessons/inner-product-and-orthogonality.html",
+     "title": "İç çarpım, dik izdüşüm ve Gram-Schmidt",
+     "lecture": "Hafta 9–10",
+     "min": 21,
+     "desc": "Norm, açı, dik tümleyen, en yakın nokta, Gram-Schmidt dikleştirme ve Fourier serisine giriş."
+    }
+   ]
+  },
+  {
+   "id": "final-en-kucuk-kareler-ve-uygulamalar",
+   "title": "En küçük kareler, iteratif yöntemler, Markov ve Simplex",
+   "note": "Hafta 10–12 · Normal denklemler, QR, gradyan azalma, Jacobi/Gauss-Seidel, PageRank ve LP",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "slug": "least-squares-qr-and-gradient-descent",
+     "file": "lessons/least-squares-qr-and-gradient-descent.html",
+     "title": "En küçük kareler, QR ve gradyan azalma",
+     "lecture": "Hafta 10–11",
+     "min": 22,
+     "desc": "Normal denklemler, tasarım matrisi, QR ile regresyon ve canlı gradyan azalma simülasyonu."
+    },
+    {
+     "kind": "lesson",
+     "slug": "iterative-markov-and-simplex",
+     "file": "lessons/iterative-markov-and-simplex.html",
+     "title": "İteratif çözücüler, Markov ve Simplex",
+     "lecture": "Hafta 11–12",
+     "min": 23,
+     "desc": "Jacobi & Gauss-Seidel, stokastik matrisle kararlı durum, PageRank ve Simplex tablosu."
+    }
+   ]
+  },
+  {
+   "id": "soru-bankasi-ve-cikmislar",
+   "title": "Çıkmış sınavlar ve alıştırma havuzu",
+   "note": "2023–2025 Akdeniz MAT 222 çıkmış soruları, çözümleri ve kavram kontrol havuzu",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "2025 Bahar Vize & Final çıkmışları",
+     "hash": "cikmis-2025",
+     "count": 11
+    },
+    {
+     "kind": "questions",
+     "title": "2023 Vize, Final ve Bütünleme çıkmışları",
+     "hash": "cikmis-2023",
+     "count": 9
+    },
+    {
+     "kind": "questions",
+     "title": "Kavram kontrol alıştırma havuzu (MCQ)",
+     "hash": "alistirma",
+     "count": 18
+    },
+    {
+     "kind": "note",
+     "file": "resources/notes/efes-notes/week-1.md",
+     "title": "Öğrenci notu · Hafta 1 (Doğrusal sistemler ve matrisler)",
+     "topic": "linear-systems-and-gauss"
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "group": "Ders Bilgi Paketi ve Kitaplar",
+   "title": "Resmî Ders Bilgi Paketi (MAT 222 Syllabus PDF)",
+   "file": "resources/syllabus-mat-222.pdf"
+  },
+  {
+   "group": "Ders Bilgi Paketi ve Kitaplar",
+   "title": "Lay, Lay & McDonald — Linear Algebra and Its Applications (5th Ed.)",
+   "file": "resources/books/lay-linear-algebra-5th-ed.pdf"
+  },
+  {
+   "group": "Ders Bilgi Paketi ve Kitaplar",
+   "title": "Lay — Solutions Manual (5th Ed.)",
+   "file": "resources/books/lay-linear-algebra-5th-ed-solutions.pdf"
+  },
+  {
+   "group": "Ders Bilgi Paketi ve Kitaplar",
+   "title": "Gilbert Strang — Introduction to Linear Algebra (6th Ed.)",
+   "file": "resources/books/strang-introduction-to-linear-algebra-6th-ed.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 1-1 · Systems of Linear Equations",
+   "file": "resources/slides/2025-spring/week-01-1-linear-systems.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 1-2 · Matrices and Vectors",
+   "file": "resources/slides/2025-spring/week-01-2-matrices-vectors.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 2-1 · Gaussian Elimination",
+   "file": "resources/slides/2025-spring/week-02-1-gaussian-elimination.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 2-2 · Echelon Matrices & Homogeneous Systems",
+   "file": "resources/slides/2025-spring/week-02-2-echelon-homogeneous.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 3-1 · RREF, Rank & Gauss-Jordan",
+   "file": "resources/slides/2025-spring/week-03-1-rref-gauss-jordan.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 3-2 · Matrix Inverse & Hill Cipher",
+   "file": "resources/slides/2025-spring/week-03-2-matrix-inverse.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 4-1 · Elementary Matrices & LU Decomposition",
+   "file": "resources/slides/2025-spring/week-04-1-lu-decomposition.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 4-2 · Determinants & Cofactor Expansion",
+   "file": "resources/slides/2025-spring/week-04-2-determinants.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 5-1 · Cramer's Rule & Pivoting Strategies",
+   "file": "resources/slides/2025-spring/week-05-1-cramer-pivoting.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 5-2 · Vector Spaces, Subspaces & Span",
+   "file": "resources/slides/2025-spring/week-05-2-vector-spaces-subspaces.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 6-1 · Linear Independence & Dimension",
+   "file": "resources/slides/2025-spring/week-06-1-independence-dimension.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 6-2 · Basis, Null Space & Rank-Nullity",
+   "file": "resources/slides/2025-spring/week-06-2-basis-nullspace-rank.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 6-3 · Basis Extension & Applications",
+   "file": "resources/slides/2025-spring/week-06-3-basis-extension-applications.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Vize (Hafta 1–7)",
+   "title": "Hafta 7 · Linear Transformations",
+   "file": "resources/slides/2025-spring/week-07-linear-transformations.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 8-1 · Eigenvalues & Eigenvectors",
+   "file": "resources/slides/2025-spring/week-08-1-eigenvalues-eigenvectors.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 8-2 · Diagonalization & Matrix Powers",
+   "file": "resources/slides/2025-spring/week-08-2-diagonalization-powers.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 8-3 · Recurrence Relations via Diagonalization",
+   "file": "resources/slides/2025-spring/week-08-3-recurrence-relations.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 9 · Inner Product & Orthogonal Projection",
+   "file": "resources/slides/2025-spring/week-09-inner-product-projection.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 10-1 · Gram-Schmidt & Fourier Series",
+   "file": "resources/slides/2025-spring/week-10-1-gram-schmidt-orthogonality.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 10-2 · Least Squares Problems & QR Factorization",
+   "file": "resources/slides/2025-spring/week-10-2-least-squares-qr.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 11-1 · Gradient Descent Method",
+   "file": "resources/slides/2025-spring/week-11-1-gradient-descent.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 11-2 · Iterative Methods (Jacobi & Gauss-Seidel)",
+   "file": "resources/slides/2025-spring/week-11-2-iterative-methods.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 12-1 · Markov Processes & Google PageRank",
+   "file": "resources/slides/2025-spring/week-12-1-markov-processes.pdf"
+  },
+  {
+   "group": "2025 Bahar Slaytları — Final (Hafta 8–12)",
+   "title": "Hafta 12-2 · Linear Programming & Simplex Method",
+   "file": "resources/slides/2025-spring/week-12-2-linear-programming-simplex.pdf"
+  },
+  {
+   "group": "Kod Örnekleri ve Çalışma Materyalleri",
+   "title": "Python · Least Squares via Gradient Descent (gradient.py)",
+   "file": "resources/code/hw-2/gradient.py"
+  },
+  {
+   "group": "Kod Örnekleri ve Çalışma Materyalleri",
+   "title": "Python · Least Squares via QR Factorization (ls_reg.py)",
+   "file": "resources/code/hw-2/ls_reg.py"
+  },
+  {
+   "group": "Kod Örnekleri ve Çalışma Materyalleri",
+   "title": "Exercise Set 1 (Matrisler ve Sistemler)",
+   "file": "exams/archive/exercise-sets/mat-222-exercise-set-1.pdf"
+  },
+  {
+   "group": "Kod Örnekleri ve Çalışma Materyalleri",
+   "title": "Exercise Set 2 (Alt Uzaylar, Span ve Baz)",
+   "file": "exams/archive/exercise-sets/mat-222-exercise-set-2.pdf"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "Assignment 1 — Yineleme Bağıntıları ve Dinamik Popülasyon Modeli (PDF)",
+   "file": "assignments/assignment-1/mat-222-assignment-1.pdf"
+  },
+  {
+   "title": "Assignment 1 — Teslim Yönergesi",
+   "file": "assignments/assignment-1/instruction.md"
+  },
+  {
+   "title": "Assignment 2 — QR Ayrıştırması ve Gradyan Azalma ile Regresyon (PDF)",
+   "file": "assignments/assignment-2/mat-222-assignment-2.pdf"
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+<style>
+  .lt-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 6px 0; }
+  .lt-svg { width: 250px; height: 250px; background: var(--paper); border: 1px solid var(--stone-300); border-radius: 10px; }
+  .lt-info { flex: 1; min-width: 210px; font-size: .95rem; }
+  .lt-mat { display: inline-grid; grid-template-columns: repeat(2, auto); gap: 4px 12px; padding: 8px 14px; border-left: 2px solid var(--ink-700); border-right: 2px solid var(--ink-700); border-radius: 6px; font-family: "JetBrains Mono", monospace; background: var(--paper); margin: 6px 0; }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 7 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-07-linear-transformations.pdf" target="_blank" rel="noopener noreferrer">W7 Slaytı (PDF) ↗</a></span>
+  </div>
+  <h1>Lineer Dönüşümler, Matris Temsili ve Baz Değişimi</h1>
+  <p class="lead">$T(u+v)=T(u)+T(v)$ ve $T(cu)=cT(u)$, standart matris $A=[T(e_1)\ \dots\ T(e_n)]$, genel bazdan matris kurma, koordinat değişimi ve $\mathbb{R}^2$ geometrisi.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="tanim-ve-standart-matris" data-min="5">
+  <h2>Lineer dönüşüm nedir ve neden her biri bir matristir?</h2>
+  <p>$V$ ve $W$ vektör uzayları arasında tanımlı $T : V \to W$ fonksiyonu, her $u,v \in V$ ve $c \in \mathbb{R}$ için şu iki şartı sağlıyorsa <strong>lineer dönüşüm (linear transformation)</strong> adını alır:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Doğrusallık Şartları ve Standart Matris</span>
+    $$(i)\ T(u + v) = T(u) + T(v), \qquad (ii)\ T(cu) = cT(u).$$
+    <p>Bu iki özellikten anında $T(0) = 0$ çıkar (orijini kaydıran ötelemeler $T(x) = x + b$ lineer <em>değildir</em>!). $\mathbb{R}^n \to \mathbb{R}^m$ arasındaki her lineer dönüşüm benzersiz bir $m \times n$ matrisle $T(x) = Ax$ biçiminde yazılır; $A$'nın sütunları standart baz vektörlerinin görüntüleridir:</p>
+    $$A = \begin{bmatrix} T(e_1) & T(e_2) & \cdots & T(e_n) \end{bmatrix}.$$
+  </div>
+</section>
+
+<section class="lsec" id="genel-baz-ve-bileske" data-min="5">
+  <h2>Standart olmayan bazdan $A$ bulma ve bileşke dönüşümler</h2>
+  <p>Sınavlarda sıkça $T(e_i)$ yerine keyfî bir $B = \{v_1, \dots, v_n\}$ bazındaki $T(v_1), \dots, T(v_n)$ görüntüleri verilir (2025 Vize Soru 5!). İki eşdeğer yol vardır:</p>
+  <div class="box box--intuition"><span class="box__label">Kısa Yol · Tek Matris Denklemiyle Standart Matris</span>
+    <p>$P_B = [v_1\ \dots\ v_n]$ (koordinat değişim matrisi) ve $Y = [T(v_1)\ \dots\ T(v_n)]$ olmak üzere her $i$ için $A v_i = T(v_i)$ olduğundan $A P_B = Y$, dolayısıyla:</p>
+    $$A = Y P_B^{-1}.$$
+    <p>Ayrıca bir $x$ vektörünün $B$ bazındaki koordinat vektörü $[x]_B$, $P_B [x]_B = x \implies [x]_B = P_B^{-1} x$ ile bulunur.</p>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Bileşkede Çarpım Sırası!</span>
+    <p>Önce $T_1$ (matrisi $A_1$), <strong>sonra</strong> $T_2$ (matrisi $A_2$) uygulanıyorsa bileşke $T(x) = T_2(T_1(x)) = A_2(A_1 x) = (A_2 A_1)x$ olur. İlk uygulanan dönüşüm her zaman <strong>sağda</strong> durur; matris çarpımı değişmeli olmadığı için $A_1 A_2$ genellikle yanlıştır!</p>
+  </div>
+</section>
+
+<section class="lsec" id="r2-geometrisi" data-min="5">
+  <h2>$\mathbb{R}^2$'de temel geometrik dönüşümler</h2>
+  <p>Bir $2 \times 2$ matrisin düzlemi nasıl eğip büktüğünü anlamanın en hızlı yolu <strong>birim kare</strong> ($e_1=(1,0)^T$ ve $e_2=(0,1)^T$ köşeleri) üzerine etkisine bakmaktır. Aşağıdaki canlı SVG gezgini her dönüşüm matrisini birim karenin tüm köşelerine doğrudan uygular:</p>
+  <div id="lt-stepper"></div>
+  <div class="quiz" id="mat222-l5-q1">
+    <p class="quiz__q">$T(x, y) = (2x + y,\ y - 3)$ fonksiyonu $\mathbb{R}^2 \to \mathbb{R}^2$ bir lineer dönüşüm müdür?</p>
+    <button class="quiz__opt">Evet, $x$ ve $y$'nin yalnızca birinci kuvvetleri var.<span class="why">Sabit $-3$ terimi yüzünden $T(0,0) = (0, -3) \neq (0,0)$ olur; orijin sabit kalmadığından lineer değildir.</span></button>
+    <button class="quiz__opt" data-correct>Hayır, $T(0, 0) = (0, -3) \neq (0, 0)$ olduğu için lineer dönüşüm değildir.<span class="why">Her lineer dönüşüm $T(0) = 0$ sağlamak zorundadır; bu fonksiyon afin (affine) bir dönüşümdür.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l5-q2">
+    <p class="quiz__q">$\mathbb{R}^2$'de saat yönünün tersine $90^\circ$ döndürme matrisi $R_{90}$ hangisidir?</p>
+    <button class="quiz__opt" data-correct>$\begin{pmatrix}0 & -1 \\ 1 & 0\end{pmatrix}$<span class="why">$e_1=(1,0)^T \mapsto (0,1)^T$ (1. sütun) ve $e_2=(0,1)^T \mapsto (-1,0)^T$ (2. sütun).</span></button>
+    <button class="quiz__opt">$\begin{pmatrix}0 & 1 \\ -1 & 0\end{pmatrix}$<span class="why">Bu matris saat yönünde (clockwise) $90^\circ$ döndürür ($e_1 \mapsto (0,-1)^T$).</span></button>
+    <button class="quiz__opt">$\begin{pmatrix}-1 & 0 \\ 0 & 1\end{pmatrix}$<span class="why">Bu matris $y$-eksenine göre yansımadır ($x \mapsto -x$).</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-donusumler" data-min="5">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Vize &amp; 2023 Final)</h2>
+  <div data-exam-ref="2025-midterm-q5"></div>
+  <div data-exam-ref="2023-final-q6"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const transforms = [
+    {
+      name: "Birim Dönüşüm (Identity)",
+      A: [[1, 0], [0, 1]],
+      caption: "<strong>Başlangıç ($I$):</strong> $e_1 = (1,0)^T$ (yeşil) ve $e_2 = (0,1)^T$ (turuncu) birim kareyi oluşturur. Alan = $|\\det I| = 1$."
+    },
+    {
+      name: "Saat Yönü Tersine 90° Döndürme",
+      A: [[0, -1], [1, 0]],
+      caption: "<strong>$90^\\circ$ Döndürme:</strong> $e_1 \\mapsto (0,1)^T$, $e_2 \\mapsto (-1,0)^T$. Alan korunur ($\\det = 1$)."
+    },
+    {
+      name: "Yatay Kesme (Horizontal Shear, k=1)",
+      A: [[1, 1], [0, 1]],
+      caption: "<strong>Yatay Kesme (Shear, Hafta 7):</strong> $e_1$ sabit kalır, $e_2 \\mapsto (1,1)^T$. Karenin paralelkenara kaydığına ama alanın ($\\det=1$) değişmediğine dikkat!"
+    },
+    {
+      name: "y-Eksenine Dik İzdüşüm",
+      A: [[0, 0], [0, 1]],
+      caption: "<strong>$y$-Eksenine İzdüşüm:</strong> $e_1 \\mapsto (0,0)^T$, $e_2 \\mapsto (0,1)^T$. Tüm 2B kare 1B doğruya çöker ($\\det = 0$, tekil!)."
+    },
+    {
+      name: "Bileşke: Önce 90° Döndür, Sonra y'ye İzdüşür (2023 Final Q6)",
+      A: [[0, 0], [1, 0]],
+      caption: "<strong>Bileşke ($A_2 A_1$):</strong> $e_1$ önce $(0,1)$'e döner ve $y$-ekseninde kalır; $e_2$ ise $(-1,0)$'a dönüp $0$'a çöker!"
+    }
+  ];
+
+  const mul = (A, v) => [A[0][0]*v[0] + A[0][1]*v[1], A[1][0]*v[0] + A[1][1]*v[1]];
+  const toSvg = ([x, y]) => [125 + x * 46, 125 - y * 46];
+
+  const el = document.getElementById("lt-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Canlı 2B Lineer Dönüşüm Gezgini (Birim Kare)",
+      frames: transforms,
+      render(f, idx, stage) {
+        const A = f.A;
+        const pts = [[0,0],[1,0],[1,1],[0,1]].map((p) => toSvg(mul(A, p)));
+        const poly = pts.map((p) => p.join(",")).join(" ");
+        const [ox, oy] = toSvg([0,0]);
+        const [e1x, e1y] = toSvg(mul(A, [1,0]));
+        const [e2x, e2y] = toSvg(mul(A, [0,1]));
+        const det = A[0][0]*A[1][1] - A[0][1]*A[1][0];
+        const svg = `<svg class="lt-svg" viewBox="0 0 250 250" aria-label="${f.name}">
+          <line x1="10" y1="125" x2="240" y2="125" stroke="var(--stone-300)" stroke-width="1.2"/>
+          <line x1="125" y1="10" x2="125" y2="240" stroke="var(--stone-300)" stroke-width="1.2"/>
+          <rect x="125" y="79" width="46" height="46" fill="none" stroke="var(--ink-300)" stroke-dasharray="4 3" stroke-width="1.2"/>
+          <polygon points="${poly}" fill="var(--info-bg)" stroke="var(--info)" stroke-width="2" opacity="0.85"/>
+          <line x1="${ox}" y1="${oy}" x2="${e1x}" y2="${e1y}" stroke="var(--ok)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="${e1x}" cy="${e1y}" r="4" fill="var(--ok)"/>
+          <line x1="${ox}" y1="${oy}" x2="${e2x}" y2="${e2y}" stroke="var(--hot)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="${e2x}" cy="${e2y}" r="4" fill="var(--hot)"/>
+          <text x="232" y="120" font-size="11" fill="var(--ink-500)">x</text>
+          <text x="131" y="20" font-size="11" fill="var(--ink-500)">y</text>
+        </svg>`;
+        stage.innerHTML = `<div class="lt-wrap">${svg}
+          <div class="lt-info">
+            <div><strong>${f.name}</strong></div>
+            <div class="lt-mat"><span>${A[0][0]}</span><span>${A[0][1]}</span><span>${A[1][0]}</span><span>${A[1][1]}</span></div>
+            <div>$T(e_1) = (${A[0][0]}, ${A[1][0]})^T$ (yeşil)</div>
+            <div>$T(e_2) = (${A[0][1]}, ${A[1][1]})^T$ (turuncu)</div>
+            <div>$\\det(A) = ${det}$</div>
+          </div>
+        </div>`;
+      }
+    });
+  }
+})();
+</script>

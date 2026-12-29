@@ -1,0 +1,137 @@
+<style>
+  .det-stage { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 6px 0; }
+  .det-grid { display: inline-grid; gap: 4px 10px; padding: 8px 14px; border-left: 2px solid var(--ink-700); border-right: 2px solid var(--ink-700); font-family: "JetBrains Mono", monospace; font-size: .95rem; background: var(--paper); }
+  .det-c { text-align: right; padding: 2px 5px; border-radius: 4px; min-width: 34px; }
+  .det-c.diag { background: var(--ok-bg); color: var(--ok); font-weight: 700; }
+  .det-c.swap { background: var(--warn-bg); color: var(--warn); font-weight: 700; }
+  .det-badge { padding: 8px 14px; border-radius: 8px; background: var(--info-bg); color: var(--info); font-weight: 600; font-size: .95rem; }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--vize">Vize</span>
+    <span class="src">Hafta 4–5 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-04-2-determinants.pdf" target="_blank" rel="noopener noreferrer">W4-2 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-05-1-cramer-pivoting.pdf" target="_blank" rel="noopener noreferrer">W5-1 ↗</a></span>
+  </div>
+  <h1>Determinantlar, Kofaktör Açılımı, Cramer Kuralı ve Pivotlama</h1>
+  <p class="lead">Determinantın satır işlemleriyle ilişkisi, $O(n!)$ kofaktör maliyeti vs. $O(n^3)$ Gauss, Cramer Kuralı ve sayısal kararlılık için kısmi/ölçekli pivotlama.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="determinant-ozellikleri" data-min="5">
+  <h2>Determinantın üç kurucu özelliği ve satır işlemleri</h2>
+  <p>Bir $n \times n$ kare matrisin determinantı $\det(A)$ (veya $|A|$), geometrik olarak sütunların oluşturduğu paralelkenarın/paralelyüzün işaretli hacmini verir ve <strong>tekillik testidir</strong>: $A$ terslenebilir $\iff \det(A) \neq 0$.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Satır İşlemlerinin Determinanta Etkisi</span>
+    <ol>
+      <li><strong>Birim matris:</strong> $\det(I) = 1$.</li>
+      <li><strong>Satır değişimi ($R_i \leftrightarrow R_j$):</strong> Determinant <strong>$-1$ ile çarpılır</strong>.</li>
+      <li><strong>Bir satırı $c$ ile çarpma ($R_i \leftarrow cR_i$):</strong> Determinant <strong>$c$ ile çarpılır</strong>. Bu nedenle tüm matrisi $c$ ile çarparsanız $\det(cA) = c^n \det(A)$!</li>
+      <li><strong>Satır ekleme ($R_i \leftarrow R_i + cR_j$):</strong> Determinant <strong>hiç değişmez</strong>!</li>
+    </ol>
+    <p><strong>Çarpım ve devrik kuralları:</strong> $\det(AB) = \det(A)\det(B)$, $\det(A^T) = \det(A)$, $\det(A^{-1}) = 1/\det(A)$ ve üçgensel matrislerde determinant doğrudan ana köşegen çarpımıdır.</p>
+  </div>
+</section>
+
+<section class="lsec" id="kofaktor-ve-gauss-det" data-min="5">
+  <h2>Kofaktör açılımı mı, satır indirgeme mi?</h2>
+  <p>Dama tahtası işaretleri $(-1)^{i+j}$ ile $i$. satıra (veya $j$. sütuna) göre <strong>kofaktör açılımı (cofactor expansion)</strong> yapılabilir: $\det(A) = \sum_{j=1}^n (-1)^{i+j} a_{ij} M_{ij}$. Küçük ($3\times 3$) veya çok sıfırlı matrislerde çok pratiktir; ancak $n \times n$ yoğun bir matriste $O(n!)$ işlem gerektirir ($n=25$ bile evrenin yaşı kadar sürer!).</p>
+  <p>Buna karşılık matrisi satır işlemleriyle üst üçgen forma indirip köşegeni çarpmak yalnızca $O(n^3)$ işlem alır:</p>
+  <div id="det-stepper"></div>
+</section>
+
+<section class="lsec" id="cramer-ve-pivotlama" data-min="5">
+  <h2>Cramer Kuralı ve sayısal kararlılık (Pivoting)</h2>
+  <div class="box box--rule"><span class="box__label">Kural · Cramer Kuralı</span>
+    <p>$\det(A) \neq 0$ iken $Ax = b$ sisteminin $j$. bilinmeyeni, $A$'nın $j$. sütunu yerine $b$ konarak oluşan $A_j$ matrisiyle tek adımda bulunur:</p>
+    $$x_j = \frac{\det(A_j)}{\det(A)}, \qquad j = 1, \dots, n.$$
+    <p><strong>Ne zaman kullanışlı?</strong> Tüm sistemi çözmek için pahalıdır, fakat parametrik bir sistemde <em>yalnızca tek bir bilinmeyen</em> sorulduğunda (2023 Vize Soru 3 gibi!) çok hızlıdır.</p>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Bilgisayarda Yuvarlama Hatası ve Pivotlama (Hafta 5-1)</span>
+    <p>Kayan noktalı (floating-point) aritmetikte çok küçük bir pivot ($10^{-16}$ gibi) ile bölme yapmak dev yuvarlama hataları üretir. Çözüm:</p>
+    <ul>
+      <li><strong>Kısmi pivotlama (Partial Pivoting):</strong> Mevcut sütunda mutlak değeri en büyük elemanı satır değişimiyle pivot seç.</li>
+      <li><strong>Ölçekli kısmi pivotlama (Scaled Partial Pivoting):</strong> Bir satırın tamamı dev sayılarla çarpılmışsa kısmi pivotlama yanılabilir; her satırı kendi en büyük elemanına ($s_i = \max_j |a_{ij}|$) oranlayıp $|a_{ik}|/s_i$ oranı en büyük satırı seç!</li>
+    </ul>
+  </div>
+  <div class="quiz" id="mat222-l3-q1">
+    <p class="quiz__q">$4 \times 4$ boyutlu bir $A$ matrisinde $\det(A) = 3$ veriliyor. İki satırın yeri değiştirilip ardından tüm matris $-2$ ile çarpılırsa yeni matris $B$'nin determinantı kaç olur?</p>
+    <button class="quiz__opt">$48$<span class="why">Satır değişimi işareti $-1$ yapar; $(-2)^4 = +16$ olduğundan işaret eksidir!</span></button>
+    <button class="quiz__opt" data-correct>$-48$<span class="why">Satır değişimi $\det \to -3$; ardından tüm matris $-2$ ile çarpılınca $(-2)^4 (-3) = 16 \cdot (-3) = -48$.</span></button>
+    <button class="quiz__opt">$6$<span class="why">Bir skalerle tüm matrisi çarptığınızda her 4 satır ayrı ayrı çarpılır: $(-2)^4$, sadece $-2$ değil.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l3-q2">
+    <p class="quiz__q">Ölçekli kısmi pivotlamanın (scaled partial pivoting) standart kısmi pivotlamaya göre giderdiği tuzak nedir?</p>
+    <button class="quiz__opt">Sıfır pivotları kofaktörle değiştirir.<span class="why">Sıfır pivotu standart kısmi pivotlama da zaten satır değişimiyle aşar.</span></button>
+    <button class="quiz__opt" data-correct>Bir satırın tamamen büyük bir sabitle çarpılmış olmasının pivot seçimini yanıltmasını önler.<span class="why">Örneğin bir denklemi $10^6$ ile çarpmak çözüm kümesini değiştirmez ama kısmi pivotlamayı o satıra çekebilir; satır ölçeğine bölmek bunu dengeler.</span></button>
+    <button class="quiz__opt">İşlem karmaşıklığını $O(n^3)$'ten $O(n^2)$'ye düşürür.<span class="why">Her iki pivotlama da Gauss yok etmenin $O(n^3)$ karmaşıklığını korur; amaç sayısal kararlılıktır.</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-cramer" data-min="4">
+  <h2>Çıkmış Sınav Uygulaması (2023 Vize)</h2>
+  <p>Hocanın 2023 Vize 3. sorusu, parametrik $4\times 4$ sistemde satır indirgeme + kofaktör + Cramer Kuralı birleşiminin ders kitabı örneğidir:</p>
+  <div data-exam-ref="2023-midterm-q3"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const fmt = (v) => (Math.abs(v) < 1e-9 ? "0" : Number(v.toFixed(2)).toString());
+  const clone = (M) => M.map((r) => r.slice());
+
+  // Compute det of A = [[0,2,1],[1,-2,-3],[-1,1,2]] via row reduction
+  const A = [[0, 2, 1], [1, -2, -3], [-1, 1, 2]];
+  const M = clone(A);
+  let sign = 1;
+  const frames = [{
+    M: clone(M), sign, swapRows: [], done: false,
+    caption: "<strong>Başlangıç:</strong> $(1,1)$ elemanı $0$! Satır değişimi gerekiyor."
+  }];
+
+  // Swap R1 <-> R2
+  [M[0], M[1]] = [M[1], M[0]];
+  sign *= -1;
+  frames.push({
+    M: clone(M), sign, swapRows: [0, 1], done: false,
+    caption: "<strong>Satır değişimi ($R_1 \\leftrightarrow R_2$):</strong> İşaret çarpanı $s = -1$ oldu."
+  });
+
+  // R3 <- R3 + R1
+  for (let j = 0; j < 3; j++) M[2][j] += M[0][j];
+  frames.push({
+    M: clone(M), sign, swapRows: [], done: false,
+    caption: "<strong>Satır ekleme ($R_3 \\leftarrow R_3 + R_1$):</strong> Determinant değişmez ($s = -1$)."
+  });
+
+  // R3 <- R3 + 0.5 R2
+  const f = 0.5;
+  for (let j = 0; j < 3; j++) M[2][j] += f * M[1][j];
+  const det = sign * M[0][0] * M[1][1] * M[2][2];
+  frames.push({
+    M: clone(M), sign, swapRows: [], done: true, det,
+    caption: `<strong>Üst üçgen form tamamlandı!</strong> $\\det(A) = (${sign}) \\cdot (${fmt(M[0][0])})(${fmt(M[1][1])})(${fmt(M[2][2])}) = \\mathbf{${fmt(det)}}$.`
+  });
+
+  const el = document.getElementById("det-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Satır İndirgeme ile Determinant Takibi",
+      frames,
+      render(fr, idx, stage) {
+        const cells = [];
+        for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+          const cls = ["det-c"];
+          if (fr.done && r === c) cls.push("diag");
+          else if (fr.swapRows.includes(r)) cls.push("swap");
+          cells.push(`<span class="${cls.join(" ")}">${fmt(fr.M[r][c])}</span>`);
+        }
+        const badge = fr.done
+          ? `<div class="det-badge">$\\det(A) = ${fmt(fr.det)}$</div>`
+          : `<div class="det-badge">İşaret çarpanı: $s = ${fr.sign > 0 ? "+1" : "-1"}$</div>`;
+        stage.innerHTML = `<div class="det-stage"><div class="det-grid" style="grid-template-columns:repeat(3,auto)">${cells.join("")}</div>${badge}</div>`;
+      }
+    });
+  }
+})();
+</script>

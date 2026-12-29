@@ -1,0 +1,931 @@
+{
+ "$schema": "https://raw.githubusercontent.com/AkdenizOS/.github/main/schemas/questions.schema.json",
+ "version": 2,
+ "groups": [
+  {
+   "id": "cikmis-2025",
+   "title": "2025 Bahar Vize & Final çıkmış soruları",
+   "note": "Doç. Dr. Murat Karaçayır · 2025 Bahar MAT 222 Vize ve Final resmî çözüm kâğıtlarından doğrulanmış sorular",
+   "exam": "final",
+   "primary": true
+  },
+  {
+   "id": "cikmis-2023",
+   "title": "2023–2025 Arşiv çıkmış soruları",
+   "note": "2023 MAT 222 Vize/Final ve aynı hocanın 2025 EEM 110 Vize sınavından seçkin sorular",
+   "exam": "vize"
+  },
+  {
+   "id": "alistirma",
+   "title": "Kavram kontrol alıştırma havuzu (MCQ)",
+   "note": "MAT 222 2025 Bahar ders slaytlarından üretilmiş çoktan seçmeli kavram kontrol soruları (çıkmış sınav değildir)",
+   "exam": "practice"
+  }
+ ],
+ "topics": [
+  {
+   "id": "linear-systems-and-gauss",
+   "title": "1 · Doğrusal Sistemler ve Gauss Yok Etme",
+   "lesson": "linear-systems-and-gauss"
+  },
+  {
+   "id": "matrix-inverse-and-lu",
+   "title": "2 · Matris Tersleme ve LU Ayrıştırması",
+   "lesson": "matrix-inverse-and-lu"
+  },
+  {
+   "id": "determinants-and-cramer",
+   "title": "3 · Determinantlar, Cramer ve Pivotlama",
+   "lesson": "determinants-and-cramer"
+  },
+  {
+   "id": "vector-spaces-and-basis",
+   "title": "4 · Vektör Uzayları, Baz ve Rank-Nullity",
+   "lesson": "vector-spaces-and-basis"
+  },
+  {
+   "id": "linear-transformations",
+   "title": "5 · Lineer Dönüşümler ve Baz Değişimi",
+   "lesson": "linear-transformations"
+  },
+  {
+   "id": "eigenvalues-and-diagonalization",
+   "title": "6 · Özdeğerler ve Köşegenleştirme",
+   "lesson": "eigenvalues-and-diagonalization"
+  },
+  {
+   "id": "inner-product-and-orthogonality",
+   "title": "7 · İç Çarpım, Dik İzdüşüm ve Gram-Schmidt",
+   "lesson": "inner-product-and-orthogonality"
+  },
+  {
+   "id": "least-squares-qr-and-gradient-descent",
+   "title": "8 · En Küçük Kareler, QR ve Gradyan Azalma",
+   "lesson": "least-squares-qr-and-gradient-descent"
+  },
+  {
+   "id": "iterative-markov-and-simplex",
+   "title": "9 · İteratif Yöntemler, Markov ve Simplex",
+   "lesson": "iterative-markov-and-simplex"
+  }
+ ],
+ "papers": [
+  {
+   "id": "2025-spring-final",
+   "title": "MAT 222 Final (29 Mayıs 2025)",
+   "term": "2024–2025 Bahar",
+   "exam": "final",
+   "file": "exams/archive/2024-2025/mat-222-final-2025.pdf",
+   "solutionFile": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf",
+   "note": "6 sorudan 5'i seçmeli · Resmî çözüm PDF'i dahil"
+  },
+  {
+   "id": "2025-spring-final-photos",
+   "title": "MAT 222 Final 2025 — Kâğıt Fotoğrafı (Sayfa 1)",
+   "term": "2024–2025 Bahar",
+   "exam": "final",
+   "file": "exams/archive/2024-2025/mat-222-final-2025-p1-photo.jpg",
+   "solutionFile": "exams/archive/2024-2025/mat-222-final-2025-student-sol-q2.jpg",
+   "note": "Sayfa 1 fotoğrafı ve öğrenci çözümü (Soru 2)"
+  },
+  {
+   "id": "2025-spring-final-photos-p2",
+   "title": "MAT 222 Final 2025 — Kâğıt Fotoğrafı (Sayfa 2)",
+   "term": "2024–2025 Bahar",
+   "exam": "final",
+   "file": "exams/archive/2024-2025/mat-222-final-2025-p2-photo.jpg",
+   "solutionFile": "exams/archive/2024-2025/mat-222-final-2025-student-sol-q4-q6.jpg",
+   "note": "Sayfa 2 fotoğrafı ve öğrenci çözümü (Soru 4 ve 6)"
+  },
+  {
+   "id": "2025-spring-midterm",
+   "title": "MAT 222 Midterm Solutions (2025 Bahar)",
+   "term": "2024–2025 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf",
+   "note": "5 soru + resmî çözümler"
+  },
+  {
+   "id": "2025-spring-eem110-midterm",
+   "title": "EEM 110 Midterm (11 Nisan 2025 — Murat Karaçayır)",
+   "term": "2024–2025 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2024-2025/eem-110-midterm-2025-photo.jpg",
+   "note": "Aynı hocanın EEM dersi vizesi; LU ve lineer dönüşüm soruları içerir"
+  },
+  {
+   "id": "2024-spring-eem110-midterm",
+   "title": "EEM 110 Midterm (15 Nisan 2024)",
+   "term": "2023–2024 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2023-2024/eem-110-midterm-2024.pdf",
+   "note": "6 soru · Diyet sistemi, Gauss/LU/Cramer, polinom Span, null space"
+  },
+  {
+   "id": "2023-spring-midterm",
+   "title": "MAT 222 Midterm (4 Mayıs 2023)",
+   "term": "2022–2023 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2022-2023/mat-222-midterm-2023.pdf",
+   "solutionFile": "exams/archive/2022-2023/mat-222-midterm-2023-solutions.pdf",
+   "note": "6 soru · Öğrenci numarasına parametreli resmî çözümlü kâğıt"
+  },
+  {
+   "id": "2023-spring-midterm-student",
+   "title": "MAT 222 Midterm 2023 — Öğrenci El Yazısı Çözümü",
+   "term": "2022–2023 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2022-2023/mat-222-midterm-2023-student-work-20200808019.pdf",
+   "note": "El yazısı çözüm örneği"
+  },
+  {
+   "id": "2023-spring-eem110-midterm",
+   "title": "ELE 110 Midterm (26 Nisan 2023)",
+   "term": "2022–2023 Bahar",
+   "exam": "vize",
+   "file": "exams/archive/2022-2023/eem-110-midterm-2023.pdf",
+   "note": "Trafik akışı, LU/Cramer, Span ispatı, P2 baza tamamlama"
+  },
+  {
+   "id": "2023-spring-final",
+   "title": "MAT 222 Final Solutions (2023 Bahar)",
+   "term": "2022–2023 Bahar",
+   "exam": "final",
+   "file": "exams/archive/2022-2023/mat-222-final-2023.pdf",
+   "solutionFile": "exams/archive/2022-2023/mat-222-final-2023-solutions.pdf",
+   "note": "6 soru · Gram-Schmidt, en küçük kareler, PageRank, özdeğer, bileşke dönüşüm"
+  },
+  {
+   "id": "2023-spring-makeup",
+   "title": "MAT 222 Makeup / Bütünleme (3 Temmuz 2023)",
+   "term": "2022–2023 Bahar",
+   "exam": "butunleme",
+   "file": "exams/archive/2022-2023/mat-222-makeup-2023.pdf",
+   "note": "4 soru · Simetrik matris özvektörleri, hava durumu Markov zinciri, baz değişimi, izdüşüm"
+  },
+  {
+   "id": "exercise-set-1",
+   "title": "MAT 222 Exercise Set 1",
+   "term": "2024–2025 Bahar",
+   "exam": "practice",
+   "file": "exams/archive/exercise-sets/mat-222-exercise-set-1.pdf",
+   "note": "Matris çarpımı, idempotent/nilpotent matrisler, üçgensel matrisler ve sistemler"
+  },
+  {
+   "id": "exercise-set-2",
+   "title": "MAT 222 Exercise Set 2",
+   "term": "2024–2025 Bahar",
+   "exam": "practice",
+   "file": "exams/archive/exercise-sets/mat-222-exercise-set-2.pdf",
+   "note": "Alt uzaylar, Span, baz ve boyut alıştırmaları"
+  }
+ ],
+ "questions": [
+  {
+   "id": "2025-midterm-q1",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "linear-systems-and-gauss"
+   ],
+   "exam": "vize",
+   "label": "2025 Bahar Vize · Soru 1",
+   "number": "Soru 1",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf#page=1",
+   "summary": "Haydar, Recep ve Vahit'in lokanta siparişlerinden doğrusal sistem kurup Vahit'in alabileceği en fazla pilav porsiyonunu bulma.",
+   "stemHtml": "<p>Üç kamyon şoförü (Haydar, Recep, Vahit) bir dinlenme tesisinde yemek yer. <strong>Haydar</strong> 1 porsiyon et, 2 porsiyon pilav ve 3 porsiyon salata için 680 TL öder. <strong>Recep</strong> 1 porsiyon et, 3 porsiyon pilav ve 5 porsiyon salata için 840 TL öder. Yalnızca 600 TL'si olan <strong>Vahit</strong>, tam olarak 1 porsiyon et ve 2 porsiyon salata alıp kalan tüm parasıyla pilav almak istiyor. Vahit en fazla kaç porsiyon pilav alabilir? (Deneme-yanılma dışında bir yöntemle çözünüz; tam sayı olmak zorunda değildir.)</p>",
+   "hints": [
+    "Et, salata ve pilavın birim fiyatlarına sırasıyla $a, b, c$ (TL) ve Vahit'in alacağı pilav miktarına $x$ deyin. $3 \\times 3$ artırılmış matris kurun.",
+    "Satır indirgeme uyguladığınızda son satır $(x - 3/2)c = 0$ hâline gelir; pilavın bedava olmadığını ($c > 0$) kullanın."
+   ],
+   "solutionHtml": "<p>Et, salata ve pilav fiyatlarını $a, b, c$ ($c &gt; 0$) ve Vahit'in pilav porsiyonunu $x$ ile gösterelim:</p>$$\\begin{cases} a + 3b + 2c = 680 \\\\ a + 5b + 3c = 840 \\\\ a + 2b + xc = 600 \\end{cases}$$<p>Artırılmış matrise satır indirgeme uygulayalım ($R_2 \\leftarrow R_2 - R_1$, $R_3 \\leftarrow R_3 - R_1$, ardından $R_3 \\leftarrow R_3 + \\tfrac{1}{2}R_2$):</p>$$\\left[\\begin{array}{ccc|c} 1 & 3 & 2 & 680 \\\\ 1 & 5 & 3 & 840 \\\\ 1 & 2 & x & 600 \\end{array}\\right] \\to \\left[\\begin{array}{ccc|c} 1 & 3 & 2 & 680 \\\\ 0 & 2 & 1 & 160 \\\\ 0 & -1 & x-2 & -80 \\end{array}\\right] \\to \\left[\\begin{array}{ccc|c} 1 & 3 & 2 & 680 \\\\ 0 & 2 & 1 & 160 \\\\ 0 & 0 & x-\\tfrac{3}{2} & 0 \\end{array}\\right]$$<p>Son satır $(x - \\tfrac{3}{2})c = 0$ demektir. Pilav ücretsiz olmadığından ($c &gt; 0$) zorunlu olarak $x = \\tfrac{3}{2} = 1.5$ porsiyon olur.</p>"
+  },
+  {
+   "id": "2025-midterm-q2",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "linear-systems-and-gauss"
+   ],
+   "exam": "vize",
+   "label": "2025 Bahar Vize · Soru 2",
+   "number": "Soru 2",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf#page=1",
+   "summary": "4×4 doğrusal sistemin Gauss yok etme ile genel çözümü ve ek x1 = x2 + x3 + x4 kısıtını sağlayan çözüm sayısı.",
+   "stemHtml": "<p>Aşağıdaki doğrusal denklem sistemini inceleyin:</p>$$\\begin{aligned} x_1 + 3x_2 + x_3 + x_4 &= 1 \\\\ -4x_1 - 9x_2 + 2x_3 - x_4 &= -1 \\\\ 2x_2 + 4x_3 + 2x_4 &= 2 \\\\ x_1 + 5x_2 + 5x_3 + 3x_4 &= 3 \\end{aligned}$$<p>(a) Gauss yok etme (Gaussian elimination) ile sistemin çözüm kümesini bulun.<br>(b) Bulduğunuz çözüm kümesinden kaç tanesi $x_1 = x_2 + x_3 + x_4$ denklemini sağlar? Gerekçelendirin.</p>",
+   "hints": [
+    "Satır indirgeme sonrası iki sıfır satırı elde edeceksiniz; $x_3$ ve $x_4$ serbest değişken olur.",
+    "(b) şıkkında $x_1$ ve $x_2$'nin serbest değişken cinsinden ifadelerini ek denkleme yerleştirip $x_4$'ü $x_3$ cinsinden çözün."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Artırılmış matrisi satır basamak formuna indirelim ($R_2 \\leftarrow R_2+4R_1$, $R_4 \\leftarrow R_4-R_1$, sonra $R_3 \\leftarrow R_3-\\tfrac{2}{3}R_2$, $R_4 \\leftarrow R_4-\\tfrac{2}{3}R_2$):</p>$$\\left[\\begin{array}{cccc|c} 1 & 3 & 1 & 1 & 1 \\\\ 0 & 3 & 6 & 3 & 3 \\\\ 0 & 0 & 0 & 0 & 0 \\\\ 0 & 0 & 0 & 0 & 0 \\end{array}\\right]$$<p>$x_3, x_4$ serbest değişkenlerdir. $3x_2 + 6x_3 + 3x_4 = 3 \\Rightarrow x_2 = 1 - 2x_3 - x_4$ ve ilk denklemden $x_1 = 1 - 3(1-2x_3-x_4) - x_3 - x_4 = -2 + 5x_3 + 2x_4$ bulunur. (Not: Resmî çözüm kâğıdındaki ufak sabit terim yazım farkına dikkat; $x_1+3x_2+x_3+x_4 = (-2+5x_3+2x_4)+3(1-2x_3-x_4)+x_3+x_4 = 1$ tam doğrulama verir!)</p><p><strong>(b)</strong> $x_1 = x_2 + x_3 + x_4$ şartına yerleştirirsek: $-2 + 5x_3 + 2x_4 = (1 - 2x_3 - x_4) + x_3 + x_4 \\Rightarrow 6x_3 + 2x_4 = 3 \\Rightarrow x_4 = \\tfrac{3}{2} - 3x_3$. $x_3 \\in \\mathbb{R}$ serbest kaldığı için <strong>sonsuz sayıda</strong> çözüm vardır.</p>"
+  },
+  {
+   "id": "2025-midterm-q3",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "vector-spaces-and-basis"
+   ],
+   "exam": "vize",
+   "label": "2025 Bahar Vize · Soru 3",
+   "number": "Soru 3",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf#page=2",
+   "summary": "Polinomların gerdiği alt uzay için baz bulma ve aynı matrisle Ax=b sisteminin sonsuz çözümlü olacak b vektörü seçimi.",
+   "stemHtml": "<p>(a) $p_1(x) = 2 + x$, $p_2(x) = 3x + x^2$ ve $p_3(x) = -4 + x + x^2$ polinomlarını ele alın. $\\operatorname{Span}\\{p_1(x), p_2(x), p_3(x)\\}$ için bir baz bulun.<br>(b) $A = \\begin{pmatrix} 2 & 0 & -4 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix}$ matrisi için mümkünse $Ax = b$ sisteminin <strong>sonsuz sayıda</strong> çözümü olacak bir $b \\in \\mathbb{R}^3$ vektörü bulun; mümkün değilse nedenini açıklayın.</p>",
+   "hints": [
+    "$\\{1, x, x^2\\}$ standart bazında polinomları sütun vektörlerine çevirince tam olarak (b) şıkkındaki $A$ matrisi çıkar!",
+    "$A$'nın sütunları lineer bağımlıysa $C(A)$ içindeki herhangi bir $b$ (örneğin bir sütunu veya $b=0$) sonsuz çözüm üretir."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> $c_1 p_1 + c_2 p_2 + c_3 p_3 = 0$ katsayı matrisi $A$'dır. Satır indirgeme ile:</p>$$\\begin{pmatrix} 2 & 0 & -4 \\\\ 1 & 3 & 1 \\\\ 0 & 1 & 1 \\end{pmatrix} \\to \\begin{pmatrix} 1 & 0 & -2 \\\\ 0 & 1 & 1 \\\\ 0 & 0 & 0 \\end{pmatrix}$$<p>Pivot sütunlar 1. ve 2. sütunlardır ($p_3 = -2p_1 + p_2$ lineer bağımlıdır). Dolayısıyla boyut $2$'dir ve $\\{p_1(x), p_2(x)\\} = \\{2+x,\\ 3x+x^2\\}$ bir bazdır.</p><p><strong>(b)</strong> $A$'nın sütunları lineer bağımlı (serbest değişken $x_3$ var) olduğundan, $b \\in C(A)$ seçilen her vektör için sistem tutarlı olur ve serbest değişken yüzünden sonsuz çözüm üretir. Örneğin $b = a_3 = (-4, 1, 1)^T$ seçilirse genel çözüm $x = (-2, 1, 0)^T + t(2, -1, 1)^T$ olur.</p>"
+  },
+  {
+   "id": "2025-midterm-q4",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "vector-spaces-and-basis"
+   ],
+   "exam": "vize",
+   "label": "2025 Bahar Vize · Soru 4",
+   "number": "Soru 4",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf#page=3",
+   "summary": "Bir vektörün iki farklı doğrusal birleşimle yazılabilmesinin kümenin baz olamayacağını gösterdiğini ispatlama.",
+   "stemHtml": "<p>$V$ bir vektör uzayı ve $\\{u_1, u_2, \\dots, u_p, v\\} \\subset V$ olsun. $(a_1, \\dots, a_p)$ ve $(b_1, \\dots, b_p) \\in \\mathbb{R}^p$ iki <strong>farklı</strong> vektör olmak üzere</p>$$v = a_1 u_1 + a_2 u_2 + \\dots + a_p u_p = b_1 u_1 + b_2 u_2 + \\dots + b_p u_p$$<p>sağlanıyorsa, $\\{u_1, u_2, \\dots, u_p\\}$ kümesinin $\\operatorname{Span}\\{u_1, \\dots, u_p\\}$ için bir <strong>baz olamayacağını</strong> gösterin.</p>",
+   "hints": [
+    "İki ifadeyi birbirinden çıkararak sıfır vektörüne eşit bir doğrusal birleşim elde edin.",
+    "Katsayı vektörlerinin farklı olması ne anlama gelir?"
+   ],
+   "solutionHtml": "<p>İki eşitliği birbirinden çıkaralım:</p>$$(a_1 - b_1)u_1 + (a_2 - b_2)u_2 + \\dots + (a_p - b_p)u_p = 0.$$<p>$(a_1, \\dots, a_p) \\neq (b_1, \\dots, b_p)$ olduğundan en az bir $i$ için $a_i - b_i \\neq 0$ sağlanır. Bu da sıfır vektörünün sıfırdan farklı katsayılarla elde edilebildiğini, yani $\\{u_1, \\dots, u_p\\}$ kümesinin <strong>lineer bağımlı</strong> olduğunu gösterir. Lineer bağımlı bir küme baz olamaz.</p>"
+  },
+  {
+   "id": "2025-midterm-q5",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "linear-transformations"
+   ],
+   "exam": "vize",
+   "label": "2025 Bahar Vize · Soru 5",
+   "number": "Soru 5",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-midterm-2025-solutions.pdf#page=3",
+   "summary": "Standart olmayan bir bazdaki görüntülerden T(x) = Ax standart matrisini bulma.",
+   "stemHtml": "<p>$v_1 = \\begin{pmatrix}1\\\\1\\\\-1\\end{pmatrix}$, $v_2 = \\begin{pmatrix}1\\\\1\\\\-2\\end{pmatrix}$, $v_3 = \\begin{pmatrix}1\\\\0\\\\0\\end{pmatrix}$ olsun. $T:\\mathbb{R}^3 \\to \\mathbb{R}^2$ lineer dönüşümü</p>$$T(v_1) = \\begin{pmatrix}1\\\\1\\end{pmatrix}, \\quad T(v_2) = \\begin{pmatrix}0\\\\-3\\end{pmatrix}, \\quad T(v_3) = \\begin{pmatrix}2\\\\-1\\end{pmatrix}$$<p>koşullarını sağlıyor. Her $x \\in \\mathbb{R}^3$ için $T(x) = Ax$ olacak $A$ matrisini bulun.</p>",
+   "hints": [
+    "$B = [v_1\\ v_2\\ v_3]$ ve $Y = [T(v_1)\\ T(v_2)\\ T(v_3)]$ olmak üzere $AB = Y \\implies A = Y B^{-1}$.",
+    "Alternatif olarak $e_1, e_2, e_3$'ü $v_1, v_2, v_3$ cinsinden yazıp doğrusallıkla $T(e_1), T(e_2), T(e_3)$ hesaplayın."
+   ],
+   "solutionHtml": "<p>$B = \\begin{pmatrix}1&1&1\\\\1&1&0\\\\-1&-2&0\\end{pmatrix}$ matrisinin tersini $[B\\mid I]$ üzerinden Gauss-Jordan ile bulalım:</p>$$B^{-1} = \\begin{pmatrix} 0 & 2 & 1 \\\\ 0 & -1 & -1 \\\\ 1 & -1 & 0 \\end{pmatrix}$$<p>Dolayısıyla $e_1 = v_3$, $e_2 = 2v_1 - v_2 - v_3$, $e_3 = v_1 - v_2$ olur. Doğrusallıktan:</p>$$A = [T(v_1)\\ T(v_2)\\ T(v_3)] B^{-1} = \\begin{pmatrix} 1 & 0 & 2 \\\\ 1 & -3 & -1 \\end{pmatrix} \\begin{pmatrix} 0 & 2 & 1 \\\\ 0 & -1 & -1 \\\\ 1 & -1 & 0 \\end{pmatrix} = \\begin{pmatrix} 2 & 0 & 1 \\\\ -1 & 6 & 4 \\end{pmatrix}.$$"
+  },
+  {
+   "id": "2025-final-q1",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "eigenvalues-and-diagonalization"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 1",
+   "number": "Soru 1",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=1",
+   "summary": "Özdeğerleri 2 ve -1 verilen 3×3 matrisin köşegenleştirilmesiyle A^2025 matrisinin (3,1) elemanını bulma.",
+   "stemHtml": "<p>$A = \\begin{pmatrix}0&1&1\\\\1&0&1\\\\1&1&0\\end{pmatrix}$ matrisinin özdeğerlerinin $2$ ve $-1$ olduğu veriliyor. $A^{2025}$ matrisinin $(3,1)$ konumundaki elemanını bulun.<br><em>İpucu:</em> $\\begin{pmatrix}1&-1&-1\\\\1&1&0\\\\1&0&1\\end{pmatrix}\\begin{pmatrix}1&1&1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix} = 3I$ eşitliğini kullanabilirsiniz.</p>",
+   "hints": [
+    "$(A - 2I)x = 0$ ve $(A + I)x = 0$ sistemlerinden özvektörleri bulup ipucundaki $P$ matrisiyle eşleştirin.",
+    "$(3,1)$ elemanı için tüm çarpımı yapmaya gerek yok: $P$'nin 3. satırı, $D^{2025}$ ve $P^{-1}$'in 1. sütununu çarpmanız yeterli!"
+   ],
+   "solutionHtml": "<p>$\\lambda=2$ için $(A-2I)x=0 \\implies v_1 = (1,1,1)^T$. $\\lambda=-1$ için $x_1+x_2+x_3=0 \\implies v_2 = (-1,1,0)^T$, $v_3 = (-1,0,1)^T$. Böylece</p>$$P = \\begin{pmatrix}1&-1&-1\\\\1&1&0\\\\1&0&1\\end{pmatrix}, \\quad D = \\operatorname{diag}(2, -1, -1), \\quad P^{-1} = \\frac{1}{3}\\begin{pmatrix}1&1&1\\\\-1&2&-1\\\\-1&-1&2\\end{pmatrix}.$$<p>$A^{2025} = P D^{2025} P^{-1}$ eşitliğinde $(3,1)$ elemanı, $P$'nin 3. satırı $(1, 0, 1)$, $D^{2025} = \\operatorname{diag}(2^{2025}, -1, -1)$ ve $P^{-1}$'in 1. sütunu $\\tfrac{1}{3}(1, -1, -1)^T$ çarpımından:</p>$$(A^{2025})_{3,1} = \\frac{1}{3}\\Big(1 \\cdot 2^{2025} \\cdot 1 + 0 + 1 \\cdot (-1) \\cdot (-1)\\Big) = \\frac{2^{2025} + 1}{3}.$$"
+  },
+  {
+   "id": "2025-final-q2",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "iterative-markov-and-simplex",
+    "eigenvalues-and-diagonalization"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 2",
+   "number": "Soru 2",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=2",
+   "summary": "5 odalı (tek yönlü kapılı) labirentte Markov zinciri geçiş matrisi ve 1 milyon adımda oda 5'te bulunma sayısı.",
+   "stemHtml": "<p>Bir fare, aralarında geçitler bulunan 5 odalı bir labirentte dolaşıyor. $1 \\to 2$ ve $3 \\to 5$ kapıları <strong>tek yönlüdür</strong>; diğer açık komşu kapılar çift yönlüdür (1↔4, 2↔5, 3↔4, 4↔5). Fare her adımda bulunduğu odadan çıkabileceği komşu odalardan birine eşit olasılıkla geçer, yerinde kalamaz. $10^6$ zaman adımı sonunda farenin yaklaşık kaç kez <strong>5. odada</strong> bulunması beklenir?</p>",
+   "hints": [
+    "Her sütun bir odadan çıkış olasılıklarını verir (sütun toplamı 1): 1. odadan {2,4}'e 1/2; 2. odadan sadece 5'e 1; 3. odadan {4,5}'e 1/2; 4. odadan {1,3,5}'e 1/3; 5. odadan {2,4}'e 1/2.",
+    "Kararlı durum dağılımı için $(P - I)x = 0$ sistemini çözüp eleman toplamını 1'e normalize edin."
+   ],
+   "solutionHtml": "<p>Stokastik geçiş matrisi (sütun $j$ → satır $i$ geçiş olasılığı):</p>$$P = \\begin{pmatrix} 0 & 0 & 0 & 1/3 & 0 \\\\ 1/2 & 0 & 0 & 0 & 1/2 \\\\ 0 & 0 & 0 & 1/3 & 0 \\\\ 1/2 & 0 & 1/2 & 0 & 1/2 \\\\ 0 & 1 & 1/2 & 1/3 & 0 \\end{pmatrix}$$<p>$(P - I)x = 0$ denkleminden $x_1 = x_3 = \\tfrac{1}{3}x_4$, $x_4 = \\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_3 + \\tfrac{1}{2}x_5 \\implies \\tfrac{2}{3}x_4 = \\tfrac{1}{2}x_5 \\implies x_4 = \\tfrac{3}{4}x_5$ ve $x_2 = \\tfrac{1}{2}x_1 + \\tfrac{1}{2}x_5 = \\tfrac{5}{8}x_5$ elde edilir. $x_5 = 8$ seçersek vektör $(2, 5, 2, 6, 8)^T$ olur (toplam $23$).</p><p>Normalize edilmiş kararlı durum vektörü $\\pi = (\\tfrac{2}{23}, \\tfrac{5}{23}, \\tfrac{2}{23}, \\tfrac{6}{23}, \\tfrac{8}{23})^T$. Dolayısıyla $10^6$ adımda 5. odada beklenen süre:</p>$$\\frac{8}{23} \\cdot 10^6 \\approx 347\\,826 \\text{ adım.}$$"
+  },
+  {
+   "id": "2025-final-q3",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "least-squares-qr-and-gradient-descent"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 3",
+   "number": "Soru 3",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=2",
+   "summary": "4 veri noktası için en küçük kareler tasarım matrisini (A, b) kurma ve gradyan azalma ile çözüm algoritmasını anlatma.",
+   "stemHtml": "<p>Veri tablosu: $(x_i, y_i) = (1, -1),\\ (2, 0.5),\\ (4, 3),\\ (5, 4)$.</p><p>(a) $y = \\beta_0 + \\beta_1 x$ en küçük kareler regresyon doğrusunu bulma probleminin, $\\begin{pmatrix}\\beta_0\\\\\\beta_1\\end{pmatrix}$ vektörünün $Ax=b$ sistemine en küçük kareler çözümü olacak şekilde $A$ ve $b$ ile nasıl ifade edileceğini yazın (hesaplama gerekmez).<br>(b) $\\beta_0$ ve $\\beta_1$'in gradyan azalma (gradient descent) yöntemiyle yaklaşık olarak nasıl bulunacağını açıklayın.</p>",
+   "hints": [
+    "Her nokta için $\\beta_0 \\cdot 1 + \\beta_1 x_i = y_i$ satırını yazarak $4\\times 2$ tasarım matrisini oluşturun.",
+    "Kayıp fonksiyonu $f(\\beta_0,\\beta_1) = \\sum_{i=1}^4 (\\beta_0 + \\beta_1 x_i - y_i)^2 = \\|A\\beta - b\\|^2$ ve güncelleme $x_{k+1} = x_k - \\alpha \\nabla f(x_k)$."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Noktalar doğrusal olmadığı için $A\\beta = b$ sistemi tutarsızdır; tasarım matrisi ve gözlem vektörü:</p>$$A = \\begin{pmatrix} 1 & 1 \\\\ 1 & 2 \\\\ 1 & 4 \\\\ 1 & 5 \\end{pmatrix}, \\qquad b = \\begin{pmatrix} -1 \\\\ 0.5 \\\\ 3 \\\\ 4 \\end{pmatrix}, \\qquad \\beta = \\begin{pmatrix} \\beta_0 \\\\ \\beta_1 \\end{pmatrix}.$$<p><strong>(b)</strong> Hata (kayıp) fonksiyonu $f(\\beta_0, \\beta_1) = \\sum_{i=1}^4 (\\beta_0 + \\beta_1 x_i - y_i)^2$ tanımlanır (gradyanı $\\nabla f(\\beta) = 2A^T(A\\beta - b)$). Bir adım uzunluğu $\\alpha &gt; 0$, durma toleransı $\\varepsilon &gt; 0$ ve başlangıç tahmini $x_0$ seçilir. $x_{k+1} = x_k - \\alpha \\nabla f(x_k)$ yinelemesi $\\|\\nabla f(x_k)\\| &lt; \\varepsilon$ olana dek sürdürülür.</p>"
+  },
+  {
+   "id": "2025-final-q4",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "least-squares-qr-and-gradient-descent",
+    "inner-product-and-orthogonality"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 4",
+   "number": "Soru 4",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=3",
+   "summary": "A'nın sütun uzayında b = (1,0,1)^T vektörüne en yakın vektörü Gram-Schmidt veya Normal Denklemlerle bulma.",
+   "stemHtml": "<p>$A = \\begin{pmatrix}2&5\\\\1&-1\\\\1&-3\\end{pmatrix}$ ve $b = \\begin{pmatrix}1\\\\0\\\\1\\end{pmatrix}$ veriliyor. $A$'nın sütun uzayı $C(A)$ içinde $b$'ye <strong>en yakın</strong> vektörü bulun.</p>",
+   "hints": [
+    "İki yol var: (1) $C(A)$ sütunlarını Gram-Schmidt ile dikleştirip $\\hat{b} = \\operatorname{proj}_{C(A)} b$ hesaplamak; (2) $A^T A \\hat{x} = A^T b$ çözüp $\\hat{b} = A\\hat{x}$ bulmak.",
+    "Dikkat: Sorulan $\\hat{x}$ değil, $C(A)$ içindeki $\\hat{b} = A\\hat{x}$ vektörüdür!"
+   ],
+   "solutionHtml": "<p><strong>Yol 1 (Gram-Schmidt):</strong> $v_1 = (2,1,1)^T$, $v_2 = (5,-1,-3)^T$. $v_1 \\cdot v_2 = 6$, $v_1 \\cdot v_1 = 6$ olduğundan:</p>$$u = v_2 - \\frac{6}{6}v_1 = (3, -2, -4)^T, \\qquad u \\cdot u = 29.$$<p>Dik izdüşüm:</p>$$\\hat{b} = \\frac{b\\cdot v_1}{v_1\\cdot v_1}v_1 + \\frac{b\\cdot u}{u\\cdot u}u = \\frac{3}{6}(2,1,1)^T + \\frac{-1}{29}(3,-2,-4)^T = \\left(\\frac{26}{29},\\ \\frac{33}{58},\\ \\frac{37}{58}\\right)^T.$$<p><strong>Yol 2 (Normal Denklemler):</strong> $A^T A = \\begin{pmatrix}6&6\\\\6&35\\end{pmatrix}$, $A^T b = \\begin{pmatrix}3\\\\2\\end{pmatrix} \\implies \\hat{x} = \\begin{pmatrix}31/58\\\\-1/29\\end{pmatrix} \\implies \\hat{b} = A\\hat{x} = \\left(\\tfrac{26}{29}, \\tfrac{33}{58}, \\tfrac{37}{58}\\right)^T$.</p>"
+  },
+  {
+   "id": "2025-final-q5",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "inner-product-and-orthogonality",
+    "eigenvalues-and-diagonalization"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 5",
+   "number": "Soru 5",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=4",
+   "summary": "Birim çember üzerindeki her v için v ile Av arasındaki açının 0 < θ < π/2 olmasını sağlayan a değerini bulma.",
+   "stemHtml": "<p>$A = \\begin{pmatrix}1 & a\\\\-1 & 1\\end{pmatrix}$ matrisini düşünün. Bir parçacık $\\mathbb{R}^2$'deki birim çember üzerinde serbestçe hareket ediyor (konum vektörü $v$). İkinci bir parçacık $Av$ eğrisini izliyor. Her an $v$ ile $Av$ arasındaki açı $0 &lt; \\theta &lt; \\pi/2$ olacak biçimde bir $a$ değeri bulun.</p>",
+   "hints": [
+    "$0 &lt; \\theta &lt; \\pi/2$ için hem $\\cos\\theta &gt; 0$ (yani her $v \\neq 0$ için $v \\cdot Av &gt; 0$) hem de $\\theta \\neq 0$ (yani $A$'nın reel özdeğeri olmamalı) gerekir!",
+    "$v=(x,y)^T$ için $v\\cdot Av = x^2 + y^2 + (a-1)xy$ ifadesini pozitif yapan ve $(1-\\lambda)^2 + a = 0$ denkleminin reel kökünü engelleyen bir $a$ seçin."
+   ],
+   "solutionHtml": "<p>$v = (x, y)^T \\neq 0$ için iç çarpımı hesaplayalım:</p>$$v \\cdot Av = x(x + ay) + y(-x + y) = x^2 + (a-1)xy + y^2.$$<p>Her $(x, y) \\neq (0,0)$ için $v \\cdot Av &gt; 0$ olması için diskriminant $\\Delta = (a-1)^2 - 4 &lt; 0 \\iff -1 &lt; a &lt; 3$ gerekir (örneğin $a = 1$ alınırsa $v \\cdot Av = x^2 + y^2 = 1 &gt; 0$ olur!). Ayrıca $\\theta = 0$ olmaması için $Av = \\lambda v$ sağlayan pozitif reel özdeğer bulunmamalıdır. Karakteristik polinom $(1-\\lambda)^2 + a = 0$'dır; $a &gt; 0$ seçildiğinde reel özdeğer yoktur. Dolayısıyla $0 &lt; a &lt; 3$ aralığındaki herhangi bir değer (örneğin <strong>$a = 1$</strong>) şartı kesin sağlar.</p><p><em>Not:</em> $a=3$ seçilirse $v\\cdot Av = (x+y)^2$ olur ve $v=(1,-1)^T/\\sqrt{2}$ noktasında $v\\cdot Av = 0$ ($\\theta=\\pi/2$) olur; bu yüzden $a=1$ (veya $a=2$) en güvenli tam kesin seçimdir.</p>"
+  },
+  {
+   "id": "2025-final-q6",
+   "type": "open",
+   "group": "cikmis-2025",
+   "topics": [
+    "iterative-markov-and-simplex"
+   ],
+   "exam": "final",
+   "label": "2025 Bahar Final · Soru 6",
+   "number": "Soru 6",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/mat-222-final-2025-solutions.pdf#page=4",
+   "summary": "Kuruyemiş karışımları için doğrusal programlama modeli kurma ve maksimum kâr noktasını bulma.",
+   "stemHtml": "<p>Bir kuruyemişçi iki karışım satıyor: <strong>Mix A</strong>'nın 1 biriminde 1 kg ceviz ve 1 kg Antep fıstığı; <strong>Mix B</strong>'nin 1 biriminde 1 kg Karadeniz fındığı ve 2 kg Antep fıstığı vardır. Depoda 30 kg ceviz, 20 kg Karadeniz fındığı ve 54 kg Antep fıstığı mevcuttur. Mix A'dan birim başına 20 TL, Mix B'den 30 TL kâr elde ediliyor. Maksimum kâr için her karışımdan kaçar birim satılmalıdır?</p>",
+   "hints": [
+    "Amaç: $\\max\\ f(x,y) = 20x + 30y$; kısıtlar: $0 \\le x \\le 30$, $0 \\le y \\le 20$, $x + 2y \\le 54$.",
+    "Uygun bölgenin köşe noktalarını $(0,0), (0,20), (14,20), (30,12), (30,0)$ veya Simplex tablosuyla değerlendirin."
+   ],
+   "solutionHtml": "<p>Mix A miktarına $x$, Mix B miktarına $y$ diyelim:</p>$$\\max\\ 20x + 30y \\quad \\text{kısıtlar: } x \\le 30,\\ y \\le 20,\\ x + 2y \\le 54,\\ x,y \\ge 0.$$<p>Beşgen uygun bölgenin köşe noktaları ve kâr değerleri:</p><ul><li>$O(0,0) \\to 0$ TL</li><li>$A(0,20) \\to 600$ TL</li><li>$B(14,20) \\to 20(14)+30(20) = 880$ TL</li><li>$C(30,12) \\to 20(30)+30(12) = \\mathbf{960}$ <strong>TL</strong></li><li>$D(30,0) \\to 600$ TL</li></ul><p>En yüksek kâr <strong>30 birim Mix A ve 12 birim Mix B</strong> ile <strong>960 TL</strong>'dir. (Simplex'te $B(14,20)$ noktasında durma tuzağına düşmemek için amaç satırında hâlâ negatif katsayı kaldığına dikkat!)</p>"
+  },
+  {
+   "id": "2023-midterm-q1",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "linear-systems-and-gauss"
+   ],
+   "exam": "vize",
+   "label": "2023 Vize · Soru 1",
+   "number": "Soru 1",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-midterm-2023-solutions.pdf#page=1",
+   "summary": "3×3 parametrik doğrusal sistemin sonsuz çözümlü olması için u ve v arasındaki bağıntıyı bulma.",
+   "stemHtml": "<p>$x, y, z$ bilinmeyenli aşağıdaki sistemin ($k=6$ varsayarak) <strong>sonsuz sayıda çözümü</strong> olması için $u$ ve $v$ arasında sağlanması gereken bağıntıyı bulun:</p>$$\\begin{aligned} x - 4y - z &= k + 1 \\\\ -x + 3y + 3z &= u \\\\ x - 6y + 3z &= v \\end{aligned}$$",
+   "hints": [
+    "Artırılmış matrise satır indirgeme yapın; 3. satırın sol tarafı tamamen sıfır çıkacaktır.",
+    "Sonsuz çözüm (tutarlılık) için 3. satırın sağ tarafı da sıfır olmalıdır."
+   ],
+   "solutionHtml": "<p>Satır indirgeme ile $R_2 \\leftarrow R_2+R_1$ ve $R_3 \\leftarrow R_3-R_1$ uygulayıp ardından $R_3 \\leftarrow R_3 - 2R_2$ yaparsak:</p>$$\\left[\\begin{array}{ccc|c} 1 & -4 & -1 & k+1 \\\\ 0 & -1 & 2 & u+k+1 \\\\ 0 & 0 & 0 & v - 2u - 3(k+1) \\end{array}\\right]$$<p>Sistemin tutarlı ve sonsuz çözümlü olması için $v - 2u - 3(k+1) = 0$ gerekir. $k=6$ için <strong>$v - 2u = 21$</strong> (genel formda $v = 2u + 3(k+1)$) bulunur.</p>"
+  },
+  {
+   "id": "2025-eem110-midterm-q5b",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "matrix-inverse-and-lu"
+   ],
+   "exam": "vize",
+   "label": "2025 EEM 110 Vize (M. Karaçayır) · Soru 5b",
+   "number": "Soru 5b",
+   "lang": "tr",
+   "paper": "exams/archive/2024-2025/eem-110-midterm-2025-photo.jpg",
+   "summary": "A = LU çarpanları verilen 3×3 sistemi ileri ve geri yerine koyma ile çözme.",
+   "stemHtml": "<p>$A = LU$ olmak üzere $L = \\begin{pmatrix}1&0&0\\\\2&1&0\\\\1&0&1\\end{pmatrix}$, $U = \\begin{pmatrix}1&1&1\\\\0&3&6\\\\0&0&2\\end{pmatrix}$ ve $b = \\begin{pmatrix}2\\\\4\\\\0\\end{pmatrix}$ veriliyor. $Ax = b$ sistemini $A$'yı çarpmadan doğrudan $LU$ ayrıştırmasıyla çözün.</p>",
+   "hints": [
+    "Önce $Ly = b$ alt üçgen sistemini ileri yerine koyma (forward substitution) ile çözün.",
+    "Ardından $Ux = y$ üst üçgen sistemini geri yerine koyma (backward substitution) ile çözün."
+   ],
+   "solutionHtml": "<p><strong>1. Adım ($Ly = b$):</strong> $y_1 = 2$, $2y_1 + y_2 = 4 \\implies y_2 = 0$, $y_1 + y_3 = 0 \\implies y_3 = -2$. Yani $y = (2, 0, -2)^T$.</p><p><strong>2. Adım ($Ux = y$):</strong> $2x_3 = -2 \\implies x_3 = -1$; $3x_2 + 6(-1) = 0 \\implies x_2 = 2$; $x_1 + 2 + (-1) = 2 \\implies x_1 = 1$.</p><p>Çözüm: <strong>$x = (1, 2, -1)^T$</strong>.</p>"
+  },
+  {
+   "id": "2023-midterm-q3",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "determinants-and-cramer"
+   ],
+   "exam": "vize",
+   "label": "2023 Vize · Soru 3",
+   "number": "Soru 3",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-midterm-2023-solutions.pdf#page=2",
+   "summary": "4×4 parametrik sistemde Cramer Kuralı ile yalnızca x bilinmeyenini bulma.",
+   "stemHtml": "<p>Aşağıdaki $4 \\times 4$ sistemde $x$ bilinmeyenini $u$ ve $v$ cinsinden bulun ($k=6$ alınız; ipucu: Cramer Kuralı Gauss'tan daha hızlıdır):</p>$$\\begin{aligned} (1+u)x + y + z + t &= k+2 \\\\ x + (1-u)y + z + t &= k+2 \\\\ x + y + (1+v)z + t &= 0 \\\\ x + y + z + (1-v)t &= 0 \\end{aligned}$$",
+   "hints": [
+    "$|A|$ hesabında 2. satırı kullanarak 1. sütundaki diğer elemanları sıfırlayıp kofaktör açılımı yapın.",
+    "$|A_x|$ için 1. sütunu $(k+2, k+2, 0, 0)^T$ ile değiştirin; ilk iki satırın farkı hemen sıfırlar üretecektir."
+   ],
+   "solutionHtml": "<p>2. satırla 1. sütunu sıfırlayarak $|A|$ hesaplanır:</p>$$|A| = \\begin{vmatrix} 0 & u^2 & -u & -u \\\\ 1 & 1-u & 1 & 1 \\\\ 0 & u & v & 0 \\\\ 0 & u & 0 & -v \\end{vmatrix} = -\\begin{vmatrix} u^2 & -u & -u \\\\ u & v & 0 \\\\ u & 0 & -v \\end{vmatrix} = u^2 v^2.$$<p>Benzer biçimde 1. sütuna sağ tarafı koyup sadeleştirince $|A_x| = (k+2)u v^2$ elde edilir. Cramer Kuralı ile ($k=6$ için):</p>$$x = \\frac{|A_x|}{|A|} = \\frac{(k+2)u v^2}{u^2 v^2} = \\frac{k+2}{u} = \\frac{8}{u}.$$"
+  },
+  {
+   "id": "2023-midterm-q5",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "vector-spaces-and-basis",
+    "determinants-and-cramer"
+   ],
+   "exam": "vize",
+   "label": "2023 Vize · Soru 5",
+   "number": "Soru 5",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-midterm-2023-solutions.pdf#page=2",
+   "summary": "İki düzlem denklemine tek çözüm verecek üçüncü bir denklemi sıfır uzayı / baza tamamlama ile kurma.",
+   "stemHtml": "<p>$2x + y + 4z = 1$ ve $6y + 7z = 2$ denklemleri veriliyor. Deneme-yanılma yapmadan, oluşan $3 \\times 3$ sistemin <strong>tek çözüme</strong> sahip olacağı bir üçüncü denklem $c_1 x + c_2 y + c_3 z = p$ yazın.</p>",
+   "hints": [
+    "Tek çözüm $\\iff$ katsayı matrisinin satırları $\\mathbb{R}^3$ için bir baz oluşturur ($\\det A \\neq 0$).",
+    "İki satıra dik (sıfır uzayından) sıfır olmayan bir vektör seçerseniz ilk iki satırın doğrusal birleşimi olması imkânsızdır!"
+   ],
+   "solutionHtml": "<p>İlk iki satır $r_1 = (2,1,4)$ ve $r_2 = (0,6,7)$ ile $M = \\begin{pmatrix}2&1&4\\\\0&6&7\\end{pmatrix}$ matrisinin sıfır uzayını bulalım: $6x_2+7x_3=0$ ve $2x_1+x_2+4x_3=0$ sisteminden $x_3=12$ seçilirse $x_2=-14$, $x_1=-17$ gelir.</p><p>$(-17, -14, 12)$ vektörü $r_1$ ve $r_2$'ye dik olduğundan onlardan kesinlikle lineer bağımsızdır. Sağ taraf herhangi bir reel sayı (ör. $1$) alınarak <strong>$-17x - 14y + 12z = 1$</strong> yazılabilir.</p>"
+  },
+  {
+   "id": "2023-midterm-q6",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "vector-spaces-and-basis"
+   ],
+   "exam": "vize",
+   "label": "2023 Vize · Soru 6",
+   "number": "Soru 6",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-midterm-2023-solutions.pdf#page=3",
+   "summary": "3×3 matrisin sütun uzayı için baz bulma ve bir vektörün C(D) içinde kalması için eksik bileşeni hesaplama.",
+   "stemHtml": "<p>$D = \\begin{pmatrix}2 & 0 & 4\\\\1 & -1 & -5\\\\1 & 3 & 23\\end{pmatrix}$ matrisinin sütun uzayı $C(D)$ için bir baz bulun. Ardından $v = (10, 2, *)^T$ vektörünün $C(D)$ içinde olması için $*$ değerini bulun.</p>",
+   "hints": [
+    "3. sütunun ilk iki sütunun birleşimi olup olmadığını kontrol edin ($2 d_1 + 7 d_2$).",
+    "Baz vektörleri $d_1, d_2$ cinsinden $c_1 d_1 + c_2 d_2 = (10, 2, *)^T$ yazıp $c_1, c_2$'yi çözün."
+   ],
+   "solutionHtml": "<p>$d_3 = 2 d_1 + 7 d_2$ olduğu görülür; $d_1$ ve $d_2$ lineer bağımsız olduğundan $C(D)$ için bir baz $\\{(2,1,1)^T,\\ (0,-1,3)^T\\}$ olur.</p><p>$c_1(2,1,1)^T + c_2(0,-1,3)^T = (10, 2, *)^T$ denkleminden $2c_1 = 10 \\implies c_1 = 5$, $c_1 - c_2 = 2 \\implies c_2 = 3$. Dolayısıyla $* = c_1 + 3c_2 = 5 + 9 = \\mathbf{14}$.</p>"
+  },
+  {
+   "id": "2023-final-q1",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "inner-product-and-orthogonality"
+   ],
+   "exam": "final",
+   "label": "2023 Final · Soru 1",
+   "number": "Soru 1",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-final-2023-solutions.pdf#page=1",
+   "summary": "Gram-Schmidt ile R^3 için ortogonal baz oluşturma ve bir vektörün bu bazdaki koordinatlarını bulma.",
+   "stemHtml": "<p>$\\mathbb{R}^3$'ün bir bazı olan $\\{(1, 5, 7),\\ (1, 0, 5),\\ (8, 0, 1)\\}$ kümesinden, ilk vektörü $(1, 5, 7)$ olacak biçimde bir <strong>ortogonal baz</strong> oluşturun. Ardından $v = (1, 4, 6)$ vektörünün bu yeni bazdaki koordinatlarını bulun.</p>",
+   "hints": [
+    "$u_1 = v_1$, $u_2 = v_2 - \\frac{v_2\\cdot u_1}{u_1\\cdot u_1}u_1$, $u_3 = v_3 - \\frac{v_3\\cdot u_1}{u_1\\cdot u_1}u_1 - \\frac{v_3\\cdot u_2}{u_2\\cdot u_2}u_2$.",
+    "Ortogonal bazda doğrusal sistem çözmeye gerek yoktur: $c_i = \\frac{v \\cdot u_i}{u_i \\cdot u_i}$."
+   ],
+   "solutionHtml": "<p>$u_1 = (1, 5, 7)$ ($u_1\\cdot u_1 = 75$), $v_2\\cdot u_1 = 36$:</p>$$u_2 = (1,0,5) - \\frac{36}{75}(1,5,7) = \\left(\\frac{13}{25},\\ -\\frac{12}{5},\\ \\frac{41}{25}\\right)$$ $$u_3 = v_3 - \\operatorname{proj}_{u_1}v_3 - \\operatorname{proj}_{u_2}v_3 = \\left(\\frac{1625}{218},\\ \\frac{65}{109},\\ -\\frac{325}{218}\\right).$$<p>Yeni ortogonal bazda $v = (1,4,6)$ için koordinatlar:</p>$$c_1 = \\frac{v\\cdot u_1}{u_1\\cdot u_1} = \\frac{63}{75}, \\quad c_2 = \\frac{v\\cdot u_2}{u_2\\cdot u_2} = \\frac{19}{218}, \\quad c_3 = \\frac{v\\cdot u_3}{u_3\\cdot u_3} = \\frac{195}{12675}.$$"
+  },
+  {
+   "id": "2023-final-q2",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "least-squares-qr-and-gradient-descent"
+   ],
+   "exam": "final",
+   "label": "2023 Final · Soru 2",
+   "number": "Soru 2",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-final-2023-solutions.pdf#page=1",
+   "summary": "4 veri noktasına normal denklemlerle en küçük kareler regresyon doğrusu uydurma.",
+   "stemHtml": "<p>$(x_i, y_i) = (1, 1),\\ (1.5, 2),\\ (2, 5),\\ (3, 7)$ verisi için normal denklemleri ($X^T X \\beta = X^T y$) kullanarak en küçük kareler regresyon doğrusunu bulun.</p>",
+   "hints": [
+    "Tasarım matrisi $X$'in ilk sütunu 1'lerden, ikinci sütunu $x_i$'lerden oluşur.",
+    "$2\\times 2$ boyutlu $X^T X$ matrisinin tersini alıp $X^T y$ ile çarpın."
+   ],
+   "solutionHtml": "<p>$X = \\begin{pmatrix}1&1\\\\1&1.5\\\\1&2\\\\1&3\\end{pmatrix}$, $y = \\begin{pmatrix}1\\\\2\\\\5\\\\7\\end{pmatrix}$ için:</p>$$X^T X = \\begin{pmatrix} 4 & 15/2 \\\\ 15/2 & 65/4 \\end{pmatrix}, \\quad (X^T X)^{-1} = \\begin{pmatrix} 13/7 & -6/7 \\\\ -6/7 & 16/35 \\end{pmatrix}, \\quad X^T y = \\begin{pmatrix} 15 \\\\ 35 \\end{pmatrix}.$$<p>Buradan $\\beta = (X^T X)^{-1} X^T y = (-15/7,\\ 22/7)^T$ bulunur. En küçük kareler doğrusu:</p>$$y = -\\frac{15}{7} + \\frac{22}{7}x.$$"
+  },
+  {
+   "id": "2023-final-q5",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "eigenvalues-and-diagonalization"
+   ],
+   "exam": "final",
+   "label": "2023 Final · Soru 5",
+   "number": "Soru 5",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-final-2023-solutions.pdf#page=4",
+   "summary": "Birim çemberdeki x ile Ax'in zıt yönlü ve daha kısa olmasını sağlayan eksik matris elemanını özdeğerle bulma.",
+   "stemHtml": "<p>$A = \\begin{pmatrix}5 & *\\\\1 & 7\\end{pmatrix}$ matrisinde birim çember üzerindeki $x$ ile $Ax$ vektörlerinin bir anda orijinle doğrudaş fakat <strong>zıt yönlü</strong> ve $Ax$'in orijine $x$'ten <strong>daha yakın</strong> olması isteniyor. Bu senaryoyu mümkün kılan bir $*$ değeri bulun.</p>",
+   "hints": [
+    "$Ax$ ile $x$ doğrudaş, zıt yönlü ve $\\|Ax\\| &lt; \\|x\\|$ olması, $A$'nın $-1 &lt; \\lambda &lt; 0$ aralığında bir reel özdeğere sahip olması demektir!",
+    "Örneğin $\\lambda = -0.5$ seçip $\\det(A - \\lambda I) = 0$ denkleminden $*$ değerini çözün."
+   ],
+   "solutionHtml": "<p>İstenen geometrik koşul $Ax = \\lambda x$ ve $-1 &lt; \\lambda &lt; 0$ demektir. Karakteristik polinom:</p>$$p(\\lambda) = (5 - \\lambda)(7 - \\lambda) - a = 0.$$<p>Örneğin $\\lambda = -0.5 \\in (-1, 0)$ seçersek $a = (5 - (-0.5))(7 - (-0.5)) = (5.5)(7.5) = \\mathbf{41.25}$ (genel olarak $35 &lt; a &lt; 48$ aralığındaki her değer bu senaryoyu sağlar!). (Not: Resmî kâğıtta $5-0.5$ işareti sehven alınmıştı; doğru işaret $5-(-0.5)=5.5$ olup $\\lambda=-0.5$ kökünü $a=41.25$ doğrular.)</p>"
+  },
+  {
+   "id": "2023-final-q6",
+   "type": "open",
+   "group": "cikmis-2023",
+   "topics": [
+    "linear-transformations"
+   ],
+   "exam": "final",
+   "label": "2023 Final · Soru 6",
+   "number": "Soru 6",
+   "lang": "tr",
+   "paper": "exams/archive/2022-2023/mat-222-final-2023-solutions.pdf#page=4",
+   "summary": "Saat yönü tersine 90° döndürme ve ardından y-eksenine izdüşüm bileşke dönüşümünün matrisini bulma.",
+   "stemHtml": "<p>$\\mathbb{R}^2$'de önce herhangi bir vektörü saat yönünün tersine $90^\\circ$ döndüren ($T_1$), ardından sonucu $y$-eksenine dik iz düşüren ($T_2$) lineer dönüşüm $T = T_2 \\circ T_1$ olsun.</p><p>(a) Her $x \\in \\mathbb{R}^2$ için $T(x) = Ax$ olacak $A$ matrisini bulun.<br>(b) $(4, 6)^T$ vektörünün $T$ altındaki görüntüsünü hesaplayın.</p>",
+   "hints": [
+    "Bileşkede <strong>önce</strong> uygulanan dönüşüm sağa yazılır: $A = A_2 A_1$.",
+    "$90^\\circ$ döndürme $A_1 = \\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}$, $y$-eksenine izdüşüm $A_2 = \\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}$."
+   ],
+   "solutionHtml": "<p><strong>(a)</strong> Önce $T_1$, sonra $T_2$ uygulandığı için $A = A_2 A_1$:</p>$$A = \\begin{pmatrix}0&0\\\\0&1\\end{pmatrix}\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix} = \\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}.$$<p><strong>(b)</strong> $T\\begin{pmatrix}4\\\\6\\end{pmatrix} = \\begin{pmatrix}0&0\\\\1&0\\end{pmatrix}\\begin{pmatrix}4\\\\6\\end{pmatrix} = \\begin{pmatrix}0\\\\4\\end{pmatrix}$.</p>"
+  },
+  {
+   "id": "mat222-p01",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "linear-systems-and-gauss"
+   ],
+   "lang": "tr",
+   "stem": "Bir doğrusal denklem sisteminin artırılmış matrisi satır basamak formuna (echelon form) indirgendiğinde $[0\\ 0\\ \\dots\\ 0 \\mid 5]$ biçiminde bir satır oluşuyorsa sistem hakkında ne söylenebilir?",
+   "options": [
+    "Sistemin tek çözümü vardır",
+    "Sistem tutarsızdır (inconsistent) ve çözümü yoktur",
+    "Sistemin sonsuz sayıda çözümü vardır",
+    "Sistem homojen bir sistemdir"
+   ],
+   "answer": 1,
+   "why": "Bu satır $0x_1 + \\dots + 0x_n = 5$ çelişkisini verir; hiçbir değişken değeri bunu sağlayamayacağından sistem tutarsızdır.",
+   "ref": "Alıştırma · MAT 222 Hafta 2–3 slaytları"
+  },
+  {
+   "id": "mat222-p02",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "linear-systems-and-gauss"
+   ],
+   "lang": "tr",
+   "stem": "$4 \\times 6$ boyutlu bir $A$ matrisinin rankı $r = 3$ ise, tutarlı bir $Ax = b$ sisteminin genel çözümünde kaç tane serbest değişken (free variable) bulunur?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "answer": 2,
+   "why": "Bilinmeyen sayısı $n = 6$ ve pivot sayısı $r = 3$ olduğundan serbest değişken sayısı $n - r = 6 - 3 = 3$ olur.",
+   "ref": "Alıştırma · MAT 222 Hafta 3 slaytları"
+  },
+  {
+   "id": "mat222-p03",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "matrix-inverse-and-lu"
+   ],
+   "lang": "tr",
+   "stem": "Aynı $n \\times n$ katsayı matrisi $A$ ile 100 farklı sağ taraf vektörü $b^{(1)}, \\dots, b^{(100)}$ için $Ax = b^{(k)}$ sistemlerini çözmek gerektiğinde $A = LU$ ayrıştırması neden her seferinde sıfırdan Gauss yok etme yapmaktan üstündür?",
+   "options": [
+    "LU ayrıştırması $O(n)$ sürede hesaplanır",
+    "$LU$ yalnızca bir kez $O(n^3)$ maliyetle kurulur; sonraki her $b^{(k)}$ için ileri/geri yerine koyma $O(n^2)$ sürer",
+    "LU yalnızca simetrik matrislerde çalışır ama sıfır hata verir",
+    "LU ayrıştırması $A$'nın tersini $O(n)$'de verir"
+   ],
+   "answer": 1,
+   "why": "$A=LU$ bir kez $O(n^3)$ işlemle elde edildikten sonra her yeni $b$ için $Ly=b$ ve $Ux=y$ üçgensel sistemleri yalnızca $O(n^2)$ işlemle çözülür.",
+   "ref": "Alıştırma · MAT 222 Hafta 4-1 slaytları"
+  },
+  {
+   "id": "mat222-p04",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "matrix-inverse-and-lu"
+   ],
+   "lang": "tr",
+   "stem": "İki terslenebilir $n \\times n$ matris $A$ ve $B$ için $(AB)^{-1}$ ifadesi aşağıdakilerden hangisine eşittir?",
+   "options": [
+    "$A^{-1} B^{-1}$",
+    "$B^{-1} A^{-1}$",
+    "$(A + B)^{-1}$",
+    "$B A^{-1}$"
+   ],
+   "answer": 1,
+   "why": "$(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AIA^{-1} = I$; çarpımın tersi sırayı tersine çevirir (çorap-ayakkabı kuralı).",
+   "ref": "Alıştırma · MAT 222 Hafta 3-2 slaytları"
+  },
+  {
+   "id": "mat222-p05",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "determinants-and-cramer"
+   ],
+   "lang": "tr",
+   "stem": "$3 \\times 3$ boyutlu bir $A$ matrisinin determinantı $\\det(A) = 4$ ise $\\det(2A)$ kaçtır?",
+   "options": [
+    "8",
+    "16",
+    "32",
+    "64"
+   ],
+   "answer": 2,
+   "why": "Her satır $2$ ile çarpıldığı için determinant $2^n$ katına çıkar: $\\det(2A) = 2^3 \\det(A) = 8 \\cdot 4 = 32$.",
+   "ref": "Alıştırma · MAT 222 Hafta 4-2 slaytları"
+  },
+  {
+   "id": "mat222-p06",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "determinants-and-cramer"
+   ],
+   "lang": "tr",
+   "stem": "Büyük $n \\times n$ matrislerde determinant hesabı için kofaktör açılımı yerine neden satır indirgeme (Gauss) tercih edilir?",
+   "options": [
+    "Kofaktör açılımı yalnızca $3 \\times 3$ için doğrudur",
+    "Kofaktör açılımı $O(n!)$ işlem gerektirirken satır indirgeme $O(n^3)$ işlemde biter",
+    "Satır indirgeme satır değişimlerinde işareti hiç değiştirmez",
+    "Kofaktör açılımı tam sayılarda yuvarlama hatası yapar"
+   ],
+   "answer": 1,
+   "why": "Kofaktör açılımı $n!$ mertebesinde büyür ($n=25$ bile pratikte imkânsızdır); satır indirgeme ise $O(n^3)$ ile üçgensel forma ulaşıp köşegeni çarpar.",
+   "ref": "Alıştırma · MAT 222 Hafta 5-1 slaytları"
+  },
+  {
+   "id": "mat222-p07",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "vector-spaces-and-basis"
+   ],
+   "lang": "tr",
+   "stem": "Aşağıdaki kümelerden hangisi $\\mathbb{R}^3$'ün bir alt uzayı (subspace) DEĞİLDİR?",
+   "options": [
+    "$\\{(x, y, z) : x + 5y - z = 0\\}$",
+    "$\\{(0, 0, 0)\\}$",
+    "$\\{(x, y, z) : x + y + z = 1\\}$",
+    "$\\operatorname{Span}\\{(1,0,2), (0,1,-1)\\}$"
+   ],
+   "answer": 2,
+   "why": "$x + y + z = 1$ düzlemi $(0,0,0)$ sıfır vektörünü içermez; sıfır vektörünü barındırmayan hiçbir küme alt uzay olamaz.",
+   "ref": "Alıştırma · MAT 222 Hafta 5-2 ve Exercise Set 2"
+  },
+  {
+   "id": "mat222-p08",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "vector-spaces-and-basis"
+   ],
+   "lang": "tr",
+   "stem": "$5 \\times 8$ boyutlu bir $A$ matrisinin sütun uzayının boyutu $\\dim C(A) = 4$ ise, sıfır uzayı $N(A)$'nın boyutu (nullity) kaçtır?",
+   "options": [
+    "1",
+    "3",
+    "4",
+    "5"
+   ],
+   "answer": 2,
+   "why": "Rank-Nullity teoremine göre $\\operatorname{rank}(A) + \\operatorname{nullity}(A) = n$ (sütun sayısı). $4 + \\operatorname{nullity}(A) = 8 \\implies \\operatorname{nullity}(A) = 4$.",
+   "ref": "Alıştırma · MAT 222 Hafta 6-2 slaytları"
+  },
+  {
+   "id": "mat222-p09",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "linear-transformations"
+   ],
+   "lang": "tr",
+   "stem": "$T : \\mathbb{R}^3 \\to \\mathbb{R}^2$ lineer dönüşümünün standart matrisi $A$'nın sütunları nasıl elde edilir?",
+   "options": [
+    "$T(e_1), T(e_2), T(e_3)$ vektörleri sırasıyla $A$'nın sütunlarına yerleştirilir",
+    "$T(e_1), T(e_2), T(e_3)$ vektörleri $A$'nın satırlarına yerleştirilir",
+    "$T(0)$ vektörü tüm sütunlara kopyalanır",
+    "$A$ mutlaka $3 \\times 3$ kare matris olmalıdır"
+   ],
+   "answer": 0,
+   "why": "Her $x = x_1 e_1 + x_2 e_2 + x_3 e_3$ için $T(x) = x_1 T(e_1) + x_2 T(e_2) + x_3 T(e_3) = [T(e_1)\\ T(e_2)\\ T(e_3)]x$ olur; $A$ $2 \\times 3$ boyutludur.",
+   "ref": "Alıştırma · MAT 222 Hafta 7 slaytları"
+  },
+  {
+   "id": "mat222-p10",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "linear-transformations"
+   ],
+   "lang": "tr",
+   "stem": "Önce $A_1$ matrisli $T_1$ dönüşümünü, ardından $A_2$ matrisli $T_2$ dönüşümünü uygulayan bileşke dönüşüm $T_2 \\circ T_1$'in matrisi hangisidir?",
+   "options": [
+    "$A_1 + A_2$",
+    "$A_1 A_2$",
+    "$A_2 A_1$",
+    "$A_1^{-1} A_2$"
+   ],
+   "answer": 2,
+   "why": "$(T_2 \\circ T_1)(x) = T_2(T_1(x)) = A_2(A_1 x) = (A_2 A_1)x$; ilk uygulanan dönüşüm vektöre daha yakın (sağda) durur.",
+   "ref": "Alıştırma · MAT 222 Hafta 7 slaytları"
+  },
+  {
+   "id": "mat222-p11",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "eigenvalues-and-diagonalization"
+   ],
+   "lang": "tr",
+   "stem": "Bir $n \\times n$ kare matris $A$'nın $\\lambda = 0$ özdeğerine sahip olması aşağıdakilerden hangisiyle eşdeğerdir?",
+   "options": [
+    "$A$ köşegen matristir",
+    "$A$ tekildir (singular, yani $\\det(A) = 0$ ve tersi yoktur)",
+    "$A$'nın tüm elemanları sıfırdır",
+    "$A$ köşegenleştirilemez"
+   ],
+   "answer": 1,
+   "why": "$Av = 0\\cdot v = 0$ denkleminin sıfır olmayan bir $v$ çözümü olması $N(A) \\neq \\{0\\}$, yani $A$'nın tekil ($\\det(A)=0$) olması demektir.",
+   "ref": "Alıştırma · MAT 222 Hafta 8-2 slaytları"
+  },
+  {
+   "id": "mat222-p12",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "eigenvalues-and-diagonalization"
+   ],
+   "lang": "tr",
+   "stem": "$n \\times n$ boyutlu bir $A$ matrisinin $A = PDP^{-1}$ biçiminde köşegenleştirilebilmesi için gerek ve yeter koşul nedir?",
+   "options": [
+    "$\\det(A) \\neq 0$ olması",
+    "$A$'nın $n$ tane lineer bağımsız özvektöre sahip olması",
+    "$A$'nın tüm özdeğerlerinin pozitif olması",
+    "$A$'nın üst üçgen matris olması"
+   ],
+   "answer": 1,
+   "why": "$P$'nin terslenebilir olması için sütunlarını oluşturan $n$ özvektörün lineer bağımsız olması şarttır; $\\lambda=0$ köşegenleştirmeye engel değildir.",
+   "ref": "Alıştırma · MAT 222 Hafta 8-2 slaytları"
+  },
+  {
+   "id": "mat222-p13",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "inner-product-and-orthogonality"
+   ],
+   "lang": "tr",
+   "stem": "$\\{u_1, u_2, u_3\\}$ bir alt uzay $V$ için <strong>ortogonal baz</strong> ise, $y \\in \\mathbb{R}^n$ vektörünün $V$ üzerine dik izdüşümü $\\operatorname{proj}_V y$ nasıl hesaplanır?",
+   "options": [
+    "$\\sum_{i=1}^3 (y \\cdot u_i) u_i$ (normları ne olursa olsun)",
+    "$\\sum_{i=1}^3 \\frac{y \\cdot u_i}{u_i \\cdot u_i} u_i$",
+    "$\\sum_{i=1}^3 \\frac{y \\cdot u_i}{\\|y\\|^2} u_i$",
+    "$(y \\cdot u_1)(y \\cdot u_2)(y \\cdot u_3)$"
+   ],
+   "answer": 1,
+   "why": "Vektörler yalnızca ortogonal (birim boyda olmayabilir) olduğundan her terim $u_i \\cdot u_i = \\|u_i\\|^2$ ile bölünür; ortonormal bazda payda $1$ olur.",
+   "ref": "Alıştırma · MAT 222 Hafta 10-1 slaytları"
+  },
+  {
+   "id": "mat222-p14",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "inner-product-and-orthogonality"
+   ],
+   "lang": "tr",
+   "stem": "Gram-Schmidt sürecinin amacı nedir?",
+   "options": [
+    "Herhangi bir kare matrisi köşegenleştirmek",
+    "Lineer bağımsız bir bazdan aynı uzayı geren ortogonal (veya ortonormal) bir baz üretmek",
+    "Bir matrisin determinantını kofaktörle bulmak",
+    "Tutarsız bir sistemin tam çözümünü bulmak"
+   ],
+   "answer": 1,
+   "why": "Gram-Schmidt her yeni vektörden önceki dik vektörler üzerindeki izdüşümleri çıkararak aynı alt uzayı geren dik bir baz üretir.",
+   "ref": "Alıştırma · MAT 222 Hafta 10-1 slaytları"
+  },
+  {
+   "id": "mat222-p15",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "least-squares-qr-and-gradient-descent"
+   ],
+   "lang": "tr",
+   "stem": "Tutarsız bir $Ax = b$ sisteminin en küçük kareler (least squares) çözümü $\\hat{x}$ hangi normal denklemi sağlar?",
+   "options": [
+    "$A A^T \\hat{x} = b$",
+    "$A^T A \\hat{x} = A^T b$",
+    "$A \\hat{x} = A^T b$",
+    "$A^T \\hat{x} = A b$"
+   ],
+   "answer": 1,
+   "why": "Hata vektörü $b - A\\hat{x}$, $C(A)$'ya dik olmalıdır: $A^T(b - A\\hat{x}) = 0 \\iff A^T A \\hat{x} = A^T b$.",
+   "ref": "Alıştırma · MAT 222 Hafta 10-2 slaytları"
+  },
+  {
+   "id": "mat222-p16",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "least-squares-qr-and-gradient-descent"
+   ],
+   "lang": "tr",
+   "stem": "Gradyan azalma (Gradient Descent) yönteminde adım uzunluğu (learning rate) $\\alpha$ çok büyük seçilirse ne olabilir?",
+   "options": [
+    "Algoritma her zaman 1 adımda tam minimuma iner",
+    "İterasyonlar minimumun üzerinden atlayarak salınım yapabilir veya ıraksayabilir (diverge)",
+    "Gradyan vektörü sıfır matrisine dönüşür",
+    "Kayıp fonksiyonu otomatik olarak doğrusallaşır"
+   ],
+   "answer": 1,
+   "why": "Çok büyük $\\alpha$, vadinin karşı duvarına sıçrayarak değerlerin büyümesine (ıraksamaya) yol açar; çok küçük $\\alpha$ ise yakınsamayı aşırı yavaşlatır.",
+   "ref": "Alıştırma · MAT 222 Hafta 11-1 slaytları"
+  },
+  {
+   "id": "mat222-p17",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "iterative-markov-and-simplex"
+   ],
+   "lang": "tr",
+   "stem": "Jacobi ve Gauss-Seidel iteratif yöntemlerinin her başlangıç tahmininden yakınsamasını garanti eden yeter koşul hangisidir?",
+   "options": [
+    "$A$ matrisinin tüm elemanlarının pozitif olması",
+    "$A$ matrisinin kesin köşegen baskın (strictly diagonally dominant) olması",
+    "$\\det(A) = 1$ olması",
+    "$A$'nın tekil olması"
+   ],
+   "answer": 1,
+   "why": "Her satırda $|a_{ii}| &gt; \\sum_{j \\neq i} |a_{ij}|$ (kesin köşegen baskınlık) sağlanırsa hem Jacobi hem Gauss-Seidel kesinlikle yakınsar.",
+   "ref": "Alıştırma · MAT 222 Hafta 11-2 slaytları"
+  },
+  {
+   "id": "mat222-p18",
+   "type": "mcq",
+   "group": "alistirma",
+   "topics": [
+    "iterative-markov-and-simplex"
+   ],
+   "lang": "tr",
+   "stem": "Bir Markov zincirinin sütun toplamları $1$ olan stokastik geçiş matrisi $P$ için kararlı durum (steady-state) dağılım vektörü $\\pi$ hangi özdeğer denkleminden bulunur?",
+   "options": [
+    "$P\\pi = 0$",
+    "$P\\pi = \\pi$ (yani $\\lambda = 1$ özdeğerine ait, eleman toplamı $1$ olan olasılık özvektörü)",
+    "$P\\pi = -\\pi$",
+    "$P^T \\pi = 2\\pi$"
+   ],
+   "answer": 1,
+   "why": "Kararlı durumda bir adım daha geçmek dağılımı değiştirmez: $P\\pi = \\pi \\iff (P - I)\\pi = 0$ ve $\\sum \\pi_i = 1$.",
+   "ref": "Alıştırma · MAT 222 Hafta 12-1 slaytları"
+  }
+ ]
+}

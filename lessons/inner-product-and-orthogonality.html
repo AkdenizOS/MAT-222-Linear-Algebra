@@ -1,0 +1,138 @@
+<style>
+  .gs-list { display: flex; flex-direction: column; gap: 10px; padding: 6px 0; }
+  .gs-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; background: var(--paper); border: 1px solid var(--stone-300); font-family: "JetBrains Mono", monospace; font-size: .92rem; }
+  .gs-row.is-active { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); font-weight: 600; }
+</style>
+
+<header class="lesson-head">
+  <div class="lesson-head__meta">
+    <span class="chip chip--final">Final</span>
+    <span class="src">Hafta 9–10 · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-09-inner-product-projection.pdf" target="_blank" rel="noopener noreferrer">W9 ↗</a> · <a href="https://github.com/AkdenizOS/MAT-222-Linear-Algebra/blob/main/resources/slides/2025-spring/week-10-1-gram-schmidt-orthogonality.pdf" target="_blank" rel="noopener noreferrer">W10-1 ↗</a></span>
+  </div>
+  <h1>İç Çarpım, Dik İzdüşüm ve Gram-Schmidt Süreci</h1>
+  <p class="lead">Öklid normu, açı ve diklik, dik tümleyen $V^\perp$, ortogonal bazda tek satırda koordinat hesabı, Gram-Schmidt dikleştirme ve Fourier serisine giriş.</p>
+</header>
+
+<article class="lesson">
+
+<section class="lsec" id="ic-carpim-ve-aci" data-min="5">
+  <h2>Norm, iç çarpım, açı ve diklik (Orthogonality)</h2>
+  <p>$\mathbb{R}^n$'de $u = (u_1,\dots,u_n)^T$ ve $v = (v_1,\dots,v_n)^T$ vektörlerinin <strong>iç çarpımı (inner / dot product)</strong> $u \cdot v = u^T v = \sum_{i=1}^n u_i v_i$, vektörün uzunluğu (<strong>normu</strong>) ise $\|v\| = \sqrt{v \cdot v}$ olarak tanımlanır.</p>
+  <div class="box box--rule"><span class="box__label">Kural · Açı, Diklik ve Birim Vektör</span>
+    $$u \cdot v = \|u\|\|v\|\cos\theta \implies \cos\theta = \frac{u \cdot v}{\|u\|\|v\|}.$$
+    <ul>
+      <li>$u \cdot v = 0 \iff u \perp v$ (dik / orthogonal).</li>
+      <li>$u \cdot v &gt; 0 \iff$ aralarındaki açı dar ($0 \le \theta &lt; \pi/2$); $u \cdot v &lt; 0 \iff$ geniş ($\pi/2 &lt; \theta \le \pi$).</li>
+      <li><strong>Birim vektör (unit vector):</strong> $\hat{v} = v / \|v\|$ ($\|\hat{v}\|=1$).</li>
+    </ul>
+  </div>
+  <p>Bir $V \subseteq \mathbb{R}^n$ alt uzayındaki her vektöre dik olan vektörler kümesi <strong>dik tümleyen (orthogonal complement)</strong> $V^\perp$ adını alır. Temel özdeşlik: $R(A)^\perp = N(A)$ ve $C(A)^\perp = N(A^T)$.</p>
+</section>
+
+<section class="lsec" id="dik-izdusum-ve-ortogonal-baz" data-min="5">
+  <h2>Dik izdüşüm (Orthogonal Projection) ve en yakın nokta</h2>
+  <p>Bir $y$ vektörünün sıfır olmayan bir $u$ vektörü (doğrusu) üzerindeki dik izdüşümü $\operatorname{proj}_u y = \frac{y \cdot u}{u \cdot u} u$ olur. Eğer $\{u_1, \dots, u_p\}$ bir $V$ alt uzayı için <strong>ortogonal baz</strong> ise ($i \neq j \implies u_i \cdot u_j = 0$), hiçbir denklem sistemi çözmeden tek formülle izdüşüm ve koordinat bulunur:</p>
+  <div class="box box--rule"><span class="box__label">Kural · Alt Uzaya İzdüşüm ve En Yakın Nokta Teoremi</span>
+    $$\operatorname{proj}_V y = \frac{y \cdot u_1}{u_1 \cdot u_1} u_1 + \frac{y \cdot u_2}{u_2 \cdot u_2} u_2 + \dots + \frac{y \cdot u_p}{u_p \cdot u_p} u_p.$$
+    <p><strong>En Yakın Nokta Teoremi:</strong> $\hat{y} = \operatorname{proj}_V y$, $V$ içinde $y$'ye Öklid uzaklığı en küçük olan <em>tek</em> vektördür; hata vektörü $z = y - \hat{y}$ tüm $V$'ye diktir ($z \in V^\perp$). Eğer baz <strong>ortonormal</strong> ($\|u_i\| = 1$) ise paydalar $1$ olur ve $Q = [u_1\ \dots\ u_p]$ için $\operatorname{proj}_V y = Q Q^T y$ yazılır!</p>
+  </div>
+  <div class="box box--trap"><span class="box__label">Tuzak · Dik olmayan bazda izdüşümleri toplayamazsın!</span>
+    <p>$\operatorname{proj}_V y = \sum \operatorname{proj}_{u_i} y$ formülü <strong>yalnızca baz vektörleri birbirine dikse</strong> geçerlidir! Verilen baz dik değilse önce Gram-Schmidt ile dikleştir ya da normal denklemleri kullan (2025 Final Soru 4'teki öğrenci kâğıdındaki not tam da bunu hatırlatıyor!).</p>
+  </div>
+</section>
+
+<section class="lsec" id="gram-schmidt-ve-fourier" data-min="6">
+  <h2>Gram-Schmidt dikleştirme süreci ve Fourier serisi bağlantısı</h2>
+  <p>Lineer bağımsız $\{v_1, v_2, \dots, v_p\}$ bazından aynı uzayı geren $\{u_1, u_2, \dots, u_p\}$ ortogonal bazını üretmek için her yeni vektörden öncekiler üzerindeki izdüşümlerini çıkarırız:</p>
+  $$u_1 = v_1, \qquad u_2 = v_2 - \frac{v_2 \cdot u_1}{u_1 \cdot u_1}u_1, \qquad u_3 = v_3 - \frac{v_3 \cdot u_1}{u_1 \cdot u_1}u_1 - \frac{v_3 \cdot u_2}{u_2 \cdot u_2}u_2, \dots$$
+  <div id="gs-stepper"></div>
+  <div class="box box--intuition"><span class="box__label">Genelleme · Fonksiyon Uzayları ve Fourier Serisi (Hafta 10-1)</span>
+    <p>$[-\pi, \pi]$ aralığında iki fonksiyonun iç çarpımı $\langle f, g \rangle = \int_{-\pi}^{\pi} f(x)g(x)\,dx$ olarak tanımlanınca $\{1, \cos nx, \sin nx\}$ kümesi bir <strong>ortogonal küme</strong> olur! Bir $f$ fonksiyonunun Fourier katsayıları, aynen $\mathbb{R}^n$'deki $c_k = \frac{\langle f, u_k\rangle}{\langle u_k, u_k\rangle}$ izdüşüm formülünün ta kendisidir.</p>
+  </div>
+  <div class="quiz" id="mat222-l7-q1">
+    <p class="quiz__q">$u_1 = (1, 1, 0)^T$ ve $u_2 = (1, -1, 0)^T$ vektörleri $\mathbb{R}^3$'teki $xy$-düzlemi için ortogonal bir bazdır. $y = (4, 2, 7)^T$ vektörünün bu düzleme dik uzaklığı nedir?</p>
+    <button class="quiz__opt">$4$<span class="why">İzdüşüm $(4,2,0)^T$ olur; hata vektörü $y - \hat{y} = (0,0,7)^T$'dir.</span></button>
+    <button class="quiz__opt" data-correct>$7$<span class="why">$\operatorname{proj}_V y = \frac{6}{2}(1,1,0)^T + \frac{2}{2}(1,-1,0)^T = (4,2,0)^T$. Uzaklık $\|y - \operatorname{proj}_V y\| = \|(0,0,7)^T\| = 7$.</span></button>
+    <button class="quiz__opt">$\sqrt{20}$<span class="why">$\sqrt{4^2+2^2}=\sqrt{20}$, izdüşümün uzunluğudur; düzleme olan dik uzaklık $z = y - \hat{y}$'nin normudur.</span></button>
+  </div>
+  <div class="quiz" id="mat222-l7-q2">
+    <p class="quiz__q">Gram-Schmidt sürecinde $v_1 = (1, 1, 1)^T$, $v_2 = (2, 0, 1)^T$ alınırsa $u_2 = v_2 - \operatorname{proj}_{u_1} v_2$ vektörü hangisidir?</p>
+    <button class="quiz__opt" data-correct>$(1, -1, 0)^T$<span class="why">$v_2 \cdot u_1 = 2+0+1 = 3$ ve $u_1 \cdot u_1 = 3$, yani katsayı $3/3 = 1$. $u_2 = (2,0,1)^T - (1,1,1)^T = (1,-1,0)^T$; kontrol: $u_1 \cdot u_2 = 1-1+0 = 0$!</span></button>
+    <button class="quiz__opt">$(1, 1, 0)^T$<span class="why">$u_1 \cdot (1,1,0)^T = 2 \neq 0$, dik değil!</span></button>
+    <button class="quiz__opt">$(2, -1, 1)^T$<span class="why">$u_1 \cdot (2,-1,1)^T = 2 \neq 0$, dik değil!</span></button>
+  </div>
+</section>
+
+<section class="lsec" id="cikmis-ortogonallik" data-min="5">
+  <h2>Çıkmış Sınav Uygulamaları (2025 Final &amp; 2023 Final)</h2>
+  <div data-exam-ref="2025-final-q5"></div>
+  <div data-exam-ref="2023-final-q1"></div>
+</section>
+
+</article>
+
+<script>
+(function () {
+  const dot = (a, b) => a.reduce((s, v, i) => s + v * b[i], 0);
+  const sub = (a, b, k) => a.map((v, i) => v - k * b[i]);
+  const fmt = (v) => (Math.abs(v) < 1e-9 ? "0" : Number(v.toFixed(3)).toString());
+  const vec = (v) => `(${v.map(fmt).join(",\\ ")})^T`;
+
+  // Clean 3D basis: v1=(1,1,1), v2=(2,0,1), v3=(1,0,3)
+  const v1 = [1, 1, 1], v2 = [2, 0, 1], v3 = [1, 0, 3];
+  const u1 = v1.slice();
+  const c21 = dot(v2, u1) / dot(u1, u1);
+  const u2 = sub(v2, u1, c21);
+  const c31 = dot(v3, u1) / dot(u1, u1);
+  const c32 = dot(v3, u2) / dot(u2, u2);
+  const u3 = sub(sub(v3, u1, c31), u2, c32);
+  const norm = (a) => Math.sqrt(dot(a, a));
+  const q1 = u1.map((x) => x / norm(u1));
+  const q2 = u2.map((x) => x / norm(u2));
+  const q3 = u3.map((x) => x / norm(u3));
+
+  const frames = [
+    {
+      active: 0, rows: [`$u_1 = v_1 = ${vec(u1)}$`],
+      caption: "<strong>1. Adım:</strong> İlk vektör aynen alınır: $u_1 = (1, 1, 1)^T$, $u_1 \\cdot u_1 = 3$."
+    },
+    {
+      active: 1,
+      rows: [
+        `$u_1 = ${vec(u1)}$`,
+        `$u_2 = v_2 - \\frac{${fmt(dot(v2,u1))}}{${fmt(dot(u1,u1))}} u_1 = ${vec(u2)}$ &nbsp; ($u_1 \\cdot u_2 = ${fmt(dot(u1,u2))}$)`
+      ],
+      caption: "<strong>2. Adım:</strong> $v_2 = (2,0,1)^T$'nin $u_1$ üzerindeki bileşeni çıkarıldı. $u_1 \\cdot u_2 = 0$ doğrulandı!"
+    },
+    {
+      active: 2,
+      rows: [
+        `$u_1 = ${vec(u1)}$`,
+        `$u_2 = ${vec(u2)}$`,
+        `$u_3 = v_3 - \\operatorname{proj}_{u_1}v_3 - \\operatorname{proj}_{u_2}v_3 = ${vec(u3)}$ &nbsp; ($u_1\\cdot u_3 = ${fmt(dot(u1,u3))},\\ u_2\\cdot u_3 = ${fmt(dot(u2,u3))}$)`
+      ],
+      caption: "<strong>3. Adım (Ortogonal Baz Tamamlandı):</strong> $v_3 = (1,0,3)^T$'ten hem $u_1$ hem $u_2$ izdüşümleri çıkarıldı."
+    },
+    {
+      active: -1,
+      rows: [
+        `$q_1 = u_1/\\|u_1\\| = ${vec(q1)}$`,
+        `$q_2 = u_2/\\|u_2\\| = ${vec(q2)}$`,
+        `$q_3 = u_3/\\|u_3\\| = ${vec(q3)}$`
+      ],
+      caption: "<strong>4. Adım (Normalizasyon → Ortonormal Baz):</strong> Her $u_i$ kendi normuna bölünerek $Q = [q_1\\ q_2\\ q_3]$ ortogonal matrisi elde edildi."
+    }
+  ];
+
+  const el = document.getElementById("gs-stepper");
+  if (el && window.Lab) {
+    Lab.stepper(el, {
+      title: "Canlı Gram-Schmidt Süreci (v₁=(1,1,1), v₂=(2,0,1), v₃=(1,0,3))",
+      frames,
+      render(f, idx, stage) {
+        stage.innerHTML = `<div class="gs-list">${f.rows.map((r, i) => `<div class="gs-row${i === f.active ? " is-active" : ""}">${r}</div>`).join("")}</div>`;
+      }
+    });
+  }
+})();
+</script>
